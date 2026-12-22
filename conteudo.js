@@ -23,10 +23,20 @@ window.SITE = {
      previa: vídeo curto e sem som que roda no cartão (opcional)
      stories: arquivos da pasta "stories", na ordem em que passam. Para tirar um, apague o nome dele. */
   coberturas: [
-    { nome: 'Festa de 15 anos',  texto: 'Festa de 15 country, com 1,6 milhão de visualizações.', capa: 'dubflow.jpg', desenho: '', link: '',
-      stories: ['festa-de-15-15.mp4', 'festa-de-15-16.mp4', 'festa-de-15-17.mp4'] },
-    { nome: 'Funeral da porca',  texto: '', capa: 'stories/funeral-da-porca-capa.webp', desenho: 'porca', link: '',
-      stories: ['funeral-da-porca-1.jpg'] },
+    { nome: 'Festa de 15 anos',  texto: 'Do backstage à volta para casa.', capa: 'stories/festa-de-15-capa.webp', previa: 'stories/festa-de-15-previa.mp4', desenho: '', link: '',
+      stories: [
+        'festa-de-15-1.mp4', 'festa-de-15-2.mp4', 'festa-de-15-3.mp4', 'festa-de-15-4.mp4', 'festa-de-15-5.mp4',
+        'festa-de-15-6.mp4', 'festa-de-15-7.mp4', 'festa-de-15-8.mp4', 'festa-de-15-10.mp4', 'festa-de-15-11.mp4',
+        'festa-de-15-12.mp4', 'festa-de-15-13.mp4', 'festa-de-15-14.mp4', 'festa-de-15-15.mp4', 'festa-de-15-16.mp4',
+        'festa-de-15-17.mp4',
+      ] },
+    { nome: 'Funeral da porca',  texto: 'Do look ao palco, com o Dubflow.', capa: 'stories/funeral-da-porca-capa.webp', previa: 'stories/funeral-da-porca-previa.mp4', desenho: 'porca', link: '',
+      stories: [
+        'funeral-da-porca-1.mp4', 'funeral-da-porca-2.mp4', 'funeral-da-porca-3.jpg', 'funeral-da-porca-4.mp4', 'funeral-da-porca-5.mp4',
+        'funeral-da-porca-6.mp4', 'funeral-da-porca-7.mp4', 'funeral-da-porca-8.mp4', 'funeral-da-porca-9.mp4', 'funeral-da-porca-10.mp4',
+        'funeral-da-porca-11.mp4', 'funeral-da-porca-12.mp4', 'funeral-da-porca-13.mp4', 'funeral-da-porca-14.mp4', 'funeral-da-porca-15.mp4',
+        'funeral-da-porca-16.mp4', 'funeral-da-porca-17.mp4', 'funeral-da-porca-18.mp4',
+      ] },
     { nome: 'Formaturas',        texto: '', capa: '', desenho: 'formatura', link: '', stories: [] },
     { nome: 'Eventos',           texto: 'Party Hard, da abertura às 8h da manhã.', capa: 'stories/eventos-capa.webp', previa: 'stories/eventos-previa.mp4', desenho: 'palco', link: '',
       stories: [

@@ -66,7 +66,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
 {
   const cx = $('#vs'), vid = $('.vs-video'), img = $('.vs-foto'), barras = $('.vs-barras'), som = $('.vs-som'), FOTO = 6000;
   const prox1 = document.createElement('video'); prox1.muted = true; prox1.preload = 'auto';
-  let lista = [], n = 0, mudo = false, pausa = false, t0 = 0, passou = 0, quadro = 0, dono = null, desceu = 0, seguro = 0;
+  let lista = [], n = 0, mudo = false, pausa = false, t0 = 0, passou = 0, quadro = 0, dono = null, saindo = false, desceu = 0, seguro = 0;
   const ehFoto = () => !/\.mp4$/i.test(lista[n]);
   const pintaSom = () => { som.setAttribute('aria-pressed', !mudo); som.setAttribute('aria-label', mudo ? 'Ligar o som' : 'Tirar o som'); som.hidden = ehFoto(); };
   const toca = () => vid.play().catch(e => { if (e.name === 'NotAllowedError' && !vid.muted) { mudo = vid.muted = true; pintaSom(); vid.play().catch(() => {}); } });
@@ -80,7 +80,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     $('.vs-conta').textContent = `Story ${n + 1} de ${lista.length}`;
     if (lista[n + 1] && /\.mp4$/i.test(lista[n + 1])) { prox1.src = 'stories/' + lista[n + 1]; }
   };
-  const anda = d => { const i = n + d; if (i >= lista.length) fecha(); else mostra(Math.max(0, i)); };
+  const anda = d => { if (saindo) return; const i = n + d; if (i >= lista.length) fecha(); else mostra(Math.max(0, i)); };
   const para = p => { if (p === pausa) return; pausa = p; if (ehFoto()) { if (p) passou += performance.now() - t0; else t0 = performance.now(); } else p ? vid.pause() : toca(); };
   const gira = () => {
     if (!cx.open) return;
@@ -97,12 +97,12 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     history.pushState({ vs: 1 }, ''); mostra(0); quadro = requestAnimationFrame(gira);
   };
   const some = () => {
-    if (!cx.open) return; cx.close(); cancelAnimationFrame(quadro); vid.pause(); vid.removeAttribute('src'); vid.load(); prox1.removeAttribute('src'); prox1.load();
+    saindo = false; if (!cx.open) return; cx.close(); cancelAnimationFrame(quadro); vid.pause(); vid.removeAttribute('src'); vid.load(); prox1.removeAttribute('src'); prox1.load();
     document.documentElement.classList.remove('vs-trava'); dono?.focus({ preventScroll: true });
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $$('.vs-viva').forEach(v => v.play().catch(() => {}));
   };
   /* fechar volta no histórico, para o "voltar" do celular também só fechar os stories */
-  const fecha = () => { if (history.state?.vs) history.back(); else some(); };
+  const fecha = () => { if (saindo || !cx.open) return; saindo = true; if (history.state?.vs) history.back(); else some(); };
   addEventListener('popstate', some);
   if (history.state?.vs) history.replaceState(null, '');
   $$('.vs-abre').forEach(b => b.addEventListener('click', () => abre(b)));
