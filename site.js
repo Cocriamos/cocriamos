@@ -31,9 +31,9 @@ const DES = {
 
 /* ---------- trabalhos ---------- */
 $('#cases').innerHTML = S.cases.map(c => caixa('case', c.link, c.nome,
-  `<img src="img/${esc(c.capa)}" alt="Capa do vídeo de ${esc(c.nome)}"><b>${esc(c.numero)} <small>${esc(c.medida)}</small></b><strong>${esc(c.nome)}</strong><span>${esc(c.fizemos)}</span>`)).join('');
+  `<img src="${esc(c.capa)}" alt="Capa do vídeo de ${esc(c.nome)}"><b>${esc(c.numero)} <small>${esc(c.medida)}</small></b><strong>${esc(c.nome)}</strong><span>${esc(c.fizemos)}</span>`)).join('');
 $('#coberturas').innerHTML = S.coberturas.map(c => caixa('cob', c.link, c.nome,
-  (c.capa ? `<img src="img/${esc(c.capa)}" alt="Cobertura: ${esc(c.nome)}" loading="lazy">` : DES[c.desenho] || DES.palco) +
+  (c.capa ? `<img src="${esc(c.capa)}" alt="Cobertura: ${esc(c.nome)}" loading="lazy">` : DES[c.desenho] || DES.palco) +
   `<div><h3>${esc(c.nome)}</h3>${c.texto ? `<p>${esc(c.texto)}</p>` : ''}</div>`)).join('');
 $('#tipo').innerHTML = [...S.coberturas.map(c => c.nome), 'Outro'].map(n => `<option>${esc(n)}</option>`).join('');
 

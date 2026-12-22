@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    É AQUI QUE VOCÊ EDITA O SITE.
    - whatsapp: só números, com 55 + DDD. Ex.: '5531999999999'
-   - capa: arquivo dentro da pasta img/
+   - capa: arquivo dentro da repositório, junto com o index.html
    - link: endereço do vídeo (Instagram, TikTok, YouTube). Vazio = sem link.
    Para incluir um trabalho novo, copie uma linha { ... } e troque os dados.
 ------------------------------------------------------------------- */
