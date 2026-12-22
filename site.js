@@ -84,6 +84,14 @@ atualiza();
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, luz = $('.luz');
 const lim = x => Math.min(1, Math.max(0, x));
 luz.classList.add('viva');
+/* com "reduzir movimento" a lâmpada não balança: apaga, muda de lado e acende de novo */
+let alvo = 0, troca = 0;
+const mira = a => {
+  if (a === alvo) return; alvo = a;
+  const vira = () => { luz.style.setProperty('--ang', a + 'deg'); luz.classList.remove('troca'); };
+  clearTimeout(troca);
+  if (calmo) { luz.classList.add('troca'); troca = setTimeout(vira, 320); } else vira();
+};
 const rola = () => {
   const vh = innerHeight;
   $$('[data-cena]').forEach(e => { const r = e.getBoundingClientRect(); if (r.height) e.style.setProperty('--p', calmo ? 1 : lim((vh - r.top) / (vh / 2 + r.height / 2)).toFixed(3)); });
@@ -91,7 +99,7 @@ const rola = () => {
   const p = lim((52 - r.top) / (r.height - vh + 52)), passo = r.top > vh * .62 ? -1 : r.top > vh * .12 ? 0 : p < .36 ? 1 : p < .7 ? 2 : 3;
   luz.classList.toggle('acesa', passo >= 0); luz.classList.toggle('toda', passo === 3);
   luz.classList.toggle('luz-esq', passo >= 1); luz.classList.toggle('luz-dir', passo >= 2);
-  luz.style.setProperty('--ang', (calmo ? 0 : [0, 0, 1, -1, 0][passo + 1] * (innerWidth > 860 ? 27 : 13)) + 'deg');
+  mira(innerWidth <= 860 ? [0, 0, 17, -17, 0][passo + 1] : [0, 0, 27, -27, 0][passo + 1]);
 };
 let pede = 0; const agenda = () => { pede ||= requestAnimationFrame(() => { pede = 0; rola(); }); };
 addEventListener('scroll', agenda, { passive: true }); addEventListener('resize', agenda); addEventListener('load', agenda); rola();
