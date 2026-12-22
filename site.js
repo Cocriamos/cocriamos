@@ -32,6 +32,8 @@ const caixa = (cls, link, nome, dentro) => link
   : `<article class="${cls}">${dentro}</article>`;
 $('#cases').innerHTML = S.cases.map(c => caixa('case', c.link, c.nome,
   `<img src="${esc(c.capa)}" alt="Capa do vídeo de ${esc(c.nome)}"><b>${esc(c.numero)} <small>${esc(c.medida)}</small></b><strong>${esc(c.nome)}</strong><span>${esc(c.fizemos)}</span>`)).join('');
+/* views nos prints da página inicial: o número vem do conteudo.js, pelo nome */
+$$('[data-views]').forEach(b => { const c = S.cases.find(x => x.nome === b.dataset.views); if (c) b.textContent = c.numero; });
 const t = $('#cases'), ant = $('#ant'), prox = $('#prox');
 const passo = d => t.scrollBy({ left: d * t.clientWidth * .6, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
 const pontas = () => { ant.disabled = t.scrollLeft < 8; prox.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8; };
