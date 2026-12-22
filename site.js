@@ -83,15 +83,15 @@ atualiza();
 /* ---------- cenas: o que muda conforme a página rola ---------- */
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, luz = $('.luz');
 const lim = x => Math.min(1, Math.max(0, x));
-if (!calmo) luz.classList.add('viva');
+luz.classList.add('viva');
 const rola = () => {
   const vh = innerHeight;
   $$('[data-cena]').forEach(e => { const r = e.getBoundingClientRect(); if (r.height) e.style.setProperty('--p', calmo ? 1 : lim((vh - r.top) / (vh / 2 + r.height / 2)).toFixed(3)); });
-  const r = luz.getBoundingClientRect(); if (!r.height || calmo) return;
+  const r = luz.getBoundingClientRect(); if (!r.height) return;
   const p = lim((52 - r.top) / (r.height - vh + 52)), passo = r.top > vh * .62 ? -1 : r.top > vh * .12 ? 0 : p < .36 ? 1 : p < .7 ? 2 : 3;
   luz.classList.toggle('acesa', passo >= 0); luz.classList.toggle('toda', passo === 3);
   luz.classList.toggle('luz-esq', passo >= 1); luz.classList.toggle('luz-dir', passo >= 2);
-  luz.style.setProperty('--ang', (innerWidth > 860 ? [0, 0, 27, -27, 0][passo + 1] : 0) + 'deg');
+  luz.style.setProperty('--ang', (calmo ? 0 : [0, 0, 1, -1, 0][passo + 1] * (innerWidth > 860 ? 27 : 13)) + 'deg');
 };
 let pede = 0; const agenda = () => { pede ||= requestAnimationFrame(() => { pede = 0; rola(); }); };
 addEventListener('scroll', agenda, { passive: true }); addEventListener('resize', agenda); addEventListener('load', agenda); rola();
@@ -106,10 +106,10 @@ const hora = () => { $('#agora').textContent = new Date().toLocaleTimeString('pt
     const W = tela.clientWidth, H = tela.clientHeight;
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
     g.clearRect(0, 0, W, H);
-    const acesa = calmo || luz.classList.contains('acesa');
+    const acesa = luz.classList.contains('acesa');
     brilho += ((acesa ? 1 : 0) - brilho) * .05;
     ang += ((parseFloat(luz.style.getPropertyValue('--ang')) || 0) * Math.PI / 180 - ang) * .06;
-    const alto = foco.offsetHeight, abre = calmo || luz.classList.contains('toda') ? .62 : .33;
+    const alto = foco.offsetHeight, abre = luz.classList.contains('toda') ? .62 : .33;
     for (const p of grao) {
       const x = ((p.x + Math.sin(t / 9000 + p.f) * .03 + t * 4e-6 * p.z) % 1) * W, y = ((p.y + 1 + Math.sin(t / 7000 + p.f * 2) * .03 - t * 5e-6 * p.z) % 1 + 1) % 1 * H;
       const dx = x - W / 2, dy = y - alto * .2, u = dx * Math.cos(ang) + dy * Math.sin(ang), v = dy * Math.cos(ang) - dx * Math.sin(ang);
@@ -120,7 +120,7 @@ const hora = () => { $('#agora').textContent = new Date().toLocaleTimeString('pt
     }
     if (vivo && !calmo) requestAnimationFrame(pinta);
   };
-  new IntersectionObserver(([e]) => { const antes = vivo; vivo = e.isIntersecting; if (vivo && !antes) requestAnimationFrame(pinta); }).observe(tela);
+  new IntersectionObserver(([e]) => { const antes = vivo; vivo = e.isIntersecting && !calmo; if (vivo && !antes) requestAnimationFrame(pinta); }).observe(tela);
 }
 
 /* ---------- telas: início, criação de conteúdo e real time ---------- */

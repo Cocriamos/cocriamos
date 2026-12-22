@@ -272,7 +272,7 @@ mark{color:inherit;background:linear-gradient(#ffe48f,#ffe48f) no-repeat 0 60%/c
 #quem{scroll-margin-top:-10vh}
 .cedula{translate:0 calc((clamp(0,(var(--p) - .45)*1.820,1) - 1)*70px + 14px)}
 .cedula{padding-top:34px}
-@media(prefers-reduced-motion:reduce){#quem{scroll-margin-top:52px}}
+
 
 @media(max-width:860px){.mesa.papel{height:440px}}
 
@@ -284,3 +284,7 @@ mark{color:inherit;background:linear-gradient(#ffe48f,#ffe48f) no-repeat 0 60%/c
 .servico .btn::after{z-index:2}.servico .seta{z-index:3}
 @media(max-width:680px){.duo{grid-auto-rows:1fr}.servico.claro .leque{margin-top:30px}}
 @media(max-width:1000px){.servico.foto>div:not(.leque){background:linear-gradient(rgba(0,0,0,.94),rgba(0,0,0,.8) 48%,rgba(0,0,0,0) 82%)}}
+
+/* luz: no celular a lâmpada balança ao acender; com "reduzir movimento", só clareia aos poucos */
+@media(max-width:860px) and (prefers-reduced-motion:no-preference){.acesa:not(.luz-esq) .foco{animation:pendulo 2.6s ease-out}@keyframes pendulo{0%{rotate:0deg}18%{rotate:11deg}42%{rotate:-8deg}64%{rotate:5deg}83%{rotate:-2deg}100%{rotate:0deg}}}
+@media(prefers-reduced-motion:reduce){.viva.acesa :is(.ligada,.feixe){animation:none}.ligada,.feixe{transition:opacity .9s!important}.foco{transition:none}}
