@@ -355,3 +355,41 @@ mark{color:inherit;background:linear-gradient(#ffe48f,#ffe48f) no-repeat 0 60%/c
 .m1,.m3{flex-direction:row-reverse;right:calc(50% + 12px)}.m2,.m4{left:calc(50% + 12px)}
 .m2 svg,.m3 svg{scale:-1 1}.m1 b,.m3 b{margin:0 -3px 0 0}
 .mao .dedos{fill:none;stroke:#fff;stroke-width:1.800;stroke-linecap:round}.mao.g .dedos{fill:none;stroke:var(--ink)}
+
+/* celular: as três etapas lado a lado, com desenhos feitos para caber */
+.so-bruto{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0);pointer-events:none}
+@media(max-width:860px){
+  .virar{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;gap:12px clamp(8px,2.6vw,20px);counter-reset:etapa}
+  .virar article{grid-row:span 3;grid-template-rows:subgrid;gap:12px;align-content:start;counter-increment:etapa}
+  .virar h3{font-size:clamp(14.500px,4.100vw,24px);line-height:1.15;text-wrap:balance}
+  .virar h3::before{content:counter(etapa);display:grid;place-items:center;width:26px;height:26px;margin-bottom:8px;border-radius:50%;background:var(--ouro);color:var(--ink);font-size:14px;letter-spacing:0}
+  .virar article>p{font-size:clamp(13px,3.500vw,17px);line-height:1.35}
+  .virar .mesa,.virar .mesa.papel{height:clamp(216px,57vw,360px);border-radius:clamp(16px,4.600vw,28px);padding:clamp(8px,2.400vw,20px)}
+  .virar .zapp{gap:8px}
+  .virar .audio{padding:clamp(8px,2.200vw,16px);gap:clamp(5px,1.400vw,12px);border-radius:12px;font-size:clamp(11px,2.900vw,16px);line-height:1.3}
+  .virar .audio svg{width:clamp(12px,3.400vw,24px)}.virar .onda{height:clamp(34px,10vw,60px);gap:2px}.virar .curto{margin-left:clamp(6px,2vw,20px)}
+  .virar .papel::before{inset:clamp(12px,3.400vw,28px) clamp(10px,2.800vw,24px) -20px}
+  .virar .papel p{margin:0 clamp(8px,2.200vw,22px) clamp(6px,1.800vw,14px);font-size:clamp(11px,2.900vw,16px);line-height:1.35}.virar .papel p:first-child{margin-top:clamp(12px,3.600vw,32px)}
+  .virar :is(.nota1,.nota2){font-size:clamp(10px,2.700vw,14px);line-height:1.25;padding:6px 8px;border-radius:8px 8px 8px 2px}.virar .nota1{left:6px;right:14px;bottom:12px}.virar .nota2{display:none}
+  .virar .tela{padding-bottom:0}.virar .cel{width:min(230px,88%);border-width:clamp(3px,1vw,7px);border-radius:clamp(14px,4.200vw,30px);translate:0 calc((1 - var(--p))*50px)}
+  .virar .cel img{object-position:50% 0}.virar .cel span{position:absolute;inset:auto 0 0;padding:26px 4px 8px;font-size:clamp(10px,2.700vw,14px);line-height:1.15;text-align:center}.virar .cel b{display:block;font-size:clamp(13px,4.200vw,24px);white-space:nowrap}
+}
+@media(max-width:560px){.virar .onda i:nth-child(n+13),.virar .papel p:nth-of-type(3){display:none}.virar .cel{height:calc(100% + 2px);aspect-ratio:auto;border-bottom:0;border-radius:clamp(14px,4.200vw,30px) clamp(14px,4.200vw,30px) 0 0}}
+
+/* celular: antes e depois ao lado da lista */
+@media(max-width:860px){
+  .apoio{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:22px clamp(14px,4vw,32px);align-items:center}
+  .apoio-txt{display:contents}.apoio-txt>:is(h2,.sub2){grid-column:1/-1;margin:0}.apoio-txt>h2{order:-2}.apoio-txt>.sub2{order:-1;margin-top:-10px;font-size:17px}
+  .apoio .comp{width:100%;max-width:300px;margin:0;border-radius:22px}
+  .apoio .lista{margin:0;gap:clamp(12px,3.600vw,22px)}.apoio .lista li{gap:10px;font-size:clamp(13px,3.600vw,17px);line-height:1.35}.apoio .lista b{font-size:clamp(15px,4.200vw,20px);line-height:1.2;margin-bottom:2px}
+  .apoio .pino{width:24px;height:24px;font-size:13px}.comp .pino{box-shadow:0 0 0 3px rgba(240,187,74,.4)}
+  .et{bottom:10px;padding:4px 9px;font-size:12px}.et.a{left:10px}.et.d{right:10px}
+  .linha{width:3px}.linha::after{width:40px;height:40px;font-size:17px}
+}
+@media(max-width:374px){.virar .papel p:nth-of-type(2){display:none}.virar .cel{width:94%}.virar .cel span{font-size:9.500px}.virar .audio{font-size:10.500px}.et{padding:3px 7px;font-size:10.500px}.et.a{left:6px}.et.d{right:6px}}
+@media(max-width:560px){.virar .cel{background:#000}.virar .cel img{height:auto;aspect-ratio:9/16}.virar .cel{height:auto;align-self:center;border-bottom:clamp(3px,1vw,7px) solid #000;border-radius:clamp(14px,4.200vw,30px)}.virar .cel img{display:block}.virar .cel span{position:static;display:block;padding:7px 2px 6px;background:none}.virar .tela{padding-block:0}}
+/* a alça invisível da régua ocupa toda a altura da linha: dá para pegar em qualquer ponto dela */
+.comp input{-webkit-appearance:none;appearance:none;background:none}
+.comp input::-webkit-slider-runnable-track{height:100%;background:none}
+.comp input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:52px;height:100%;border:0;background:#fff}
+.comp input::-moz-range-track{height:100%;background:none}.comp input::-moz-range-thumb{width:52px;height:100%;border:0;border-radius:0}
