@@ -275,3 +275,12 @@ mark{color:inherit;background:linear-gradient(#ffe48f,#ffe48f) no-repeat 0 60%/c
 @media(prefers-reduced-motion:reduce){#quem{scroll-margin-top:52px}}
 
 @media(max-width:860px){.mesa.papel{height:440px}}
+
+/* blocos dos serviços: a altura segue o conteúdo e os dois ficam iguais */
+.servico{height:auto}
+.servico.claro{display:flex;flex-direction:column}
+.servico.claro>div:not(.leque){position:static;padding-bottom:0}
+.servico.claro .leque{position:static;margin:40px 0 -56px}
+.servico .btn::after{z-index:2}.servico .seta{z-index:3}
+@media(max-width:680px){.duo{grid-auto-rows:1fr}.servico.claro .leque{margin-top:30px}}
+@media(max-width:1000px){.servico.foto>div:not(.leque){background:linear-gradient(rgba(0,0,0,.94),rgba(0,0,0,.8) 48%,rgba(0,0,0,0) 82%)}}
