@@ -52,21 +52,25 @@ $('#coberturas').innerHTML = S.coberturas.map((c, i) => {
 }).join('');
 $$('.st').forEach(s => ['pointerenter', 'click'].forEach(ev => s.addEventListener(ev, () => $$('.st').forEach(o => o.classList.toggle('on', o === s)))));
 
-/* a prévia do cartão só baixa e roda quando está na tela */
-if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+/* as prévias (sem som) só baixam e rodam quando estão na tela */
+{
+  const visiveis = new Set();
+  const roda = v => { if (!v.src) v.src = v.dataset.src; v.muted = true; v.play().then(() => v.classList.add('vs-viva')).catch(() => {}); };
   const ve = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: na }) => {
-    if (!na) return v.pause();
-    if (!v.src) v.src = v.dataset.src;
-    v.muted = true; v.play().then(() => v.classList.add('vs-viva')).catch(() => {});
+    if (na) { visiveis.add(v); if (!$('#vs').open) roda(v); } else { visiveis.delete(v); v.pause(); }
   }), { threshold: .3 });
   $$('.vs-previa').forEach(v => ve.observe(v));
+  /* no modo de pouca energia o celular segura o vídeo até o primeiro toque; ao fechar os stories, volta a rodar */
+  const retoma = () => { if (!$('#vs').open) visiveis.forEach(v => v.paused && roda(v)); };
+  ['touchend', 'click'].forEach(e => addEventListener(e, retoma, { passive: true }));
+  $('#vs').addEventListener('close', retoma);
 }
 
 /* visualizador em tela cheia, no jeito do Instagram */
 {
   const cx = $('#vs'), vid = $('.vs-video'), img = $('.vs-foto'), barras = $('.vs-barras'), som = $('.vs-som'), FOTO = 6000;
   const prox1 = document.createElement('video'); prox1.muted = true; prox1.preload = 'auto';
-  let lista = [], n = 0, mudo = false, pausa = false, t0 = 0, passou = 0, quadro = 0, dono = null, saindo = false, desceu = 0, seguro = 0;
+  let lista = [], n = 0, mudo = false, pausa = false, t0 = 0, passou = 0, quadro = 0, dono = null, saindo = false, alturaY = 0, desceu = 0, seguro = 0;
   const ehFoto = () => !/\.mp4$/i.test(lista[n]);
   const pintaSom = () => { som.setAttribute('aria-pressed', !mudo); som.setAttribute('aria-label', mudo ? 'Ligar o som' : 'Tirar o som'); som.hidden = ehFoto(); };
   const toca = () => vid.play().catch(e => { if (e.name === 'NotAllowedError' && !vid.muted) { mudo = vid.muted = true; pintaSom(); vid.play().catch(() => {}); } });
@@ -94,12 +98,13 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     $('.vs-nome').textContent = c.nome; barras.innerHTML = '<i></i>'.repeat(lista.length);
     $$('.vs-previa').forEach(v => v.pause());
     cx.showModal(); document.documentElement.classList.add('vs-trava');
-    history.pushState({ vs: 1 }, ''); mostra(0); quadro = requestAnimationFrame(gira);
+    alturaY = scrollY; history.scrollRestoration = 'manual'; history.pushState({ vs: 1 }, ''); mostra(0); quadro = requestAnimationFrame(gira);
   };
   const some = () => {
     saindo = false; if (!cx.open) return; cx.close(); cancelAnimationFrame(quadro); vid.pause(); vid.removeAttribute('src'); vid.load(); prox1.removeAttribute('src'); prox1.load();
     document.documentElement.classList.remove('vs-trava'); dono?.focus({ preventScroll: true });
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $$('.vs-viva').forEach(v => v.play().catch(() => {}));
+    /* a página fica onde estava: sem isto, voltar no histórico leva ao topo */
+    const fica = () => scrollTo({ top: alturaY, behavior: 'instant' }); fica(); requestAnimationFrame(() => { fica(); history.scrollRestoration = 'auto'; });
   };
   /* fechar volta no histórico, para o "voltar" do celular também só fechar os stories */
   const fecha = () => { if (saindo || !cx.open) return; saindo = true; if (history.state?.vs) history.back(); else some(); };
