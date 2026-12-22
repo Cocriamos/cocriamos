@@ -1,0 +1,92 @@
+{
+const S = window.SITE, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const caixa = (cls, link, nome, dentro) => link
+  ? `<a class="${cls}" href="${esc(link)}" target="_blank" rel="noopener" aria-label="Ver vídeo: ${esc(nome)}">${dentro}</a>`
+  : `<article class="${cls}">${dentro}</article>`;
+
+/* ---------- ilustrações das coberturas ---------- */
+const flor = (x, y, r, c) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="${r * .5}" ry="${r * .72}" cy="${-r * .62}" transform="rotate(${a})" fill="${c}"/>`).join('')}<circle r="${r * .4}" fill="#f0bb4a"/></g>`;
+const capelo = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M-42 8v30q42 24 84 0V8z" fill="#101014"/><path d="M0-34 88 2 0 38-88 2z" fill="#26262c"/><path d="M0-34 88 2 0 6z" fill="#3a3a43"/><path d="M0 2 62 14v44" fill="none" stroke="#f0bb4a" stroke-width="5"/><path d="M55 56h14l4 28H51z" fill="#f0bb4a"/></g>`;
+const DES = {
+  porca: `<svg viewBox="0 0 700 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="700" height="360" fill="#f49ab0"/><circle cx="350" cy="190" r="178" fill="#f8b4c4"/>
+    <path d="M232 128q-34-66 22-78 40 10 56 56zM468 128q34-66-22-78-40 10-56 56z" fill="#d96f8b"/>
+    <ellipse cx="350" cy="196" rx="138" ry="122" fill="#ffd0da"/><path d="M350 74a138 122 0 0 1 0 244q74-40 74-122T350 74z" fill="#f6b3c2"/>
+    <path d="M272 178q16 16 34 0M394 178q18 16 34 0" fill="none" stroke="#3a1822" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="350" cy="226" rx="50" ry="36" fill="#ee8ba3"/><ellipse cx="333" cy="226" rx="8" ry="12" fill="#8f3a50"/><ellipse cx="367" cy="226" rx="8" ry="12" fill="#8f3a50"/>
+    <path d="M286 200q-12 20 0 28 12-8 0-28z" fill="#fff"/>
+    <ellipse cx="350" cy="86" rx="118" ry="19" fill="#17151a"/><path d="M288 84q4-60 62-60t62 60z" fill="#26232b"/><path d="M288 84q0-10 2-18h120q2 8 2 18z" fill="#f0bb4a"/>
+    <path d="M234 90h232q8 62-24 92-92 28-184 0-32-30-24-92z" fill="#17151a" opacity=".2"/>
+    ${[[120, 300, 44, '#fff'], [205, 330, 36, '#c62f55'], [580, 300, 44, '#fff'], [495, 330, 36, '#c62f55'], [50, 335, 38, '#c62f55'], [650, 335, 38, '#c62f55'], [350, 345, 38, '#fff'], [275, 352, 28, '#fff3d8'], [425, 352, 28, '#fff3d8']].map(f => flor(...f)).join('')}</svg>`,
+  formatura: `<svg viewBox="0 0 700 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#1d63d8"/><stop offset="1" stop-color="#8cc4f5"/></linearGradient></defs><rect width="700" height="360" fill="url(#ceu)"/>
+    <g fill="#fff" opacity=".55"><ellipse cx="120" cy="250" rx="120" ry="26"/><ellipse cx="180" cy="232" rx="70" ry="28"/><ellipse cx="590" cy="200" rx="110" ry="22"/><ellipse cx="560" cy="184" rx="60" ry="24"/></g>
+    ${capelo(150, 100, .95, -18)}${capelo(365, 140, 1.5, 8)}${capelo(575, 85, .85, 22)}${capelo(265, 262, .6, 14)}${capelo(505, 245, .7, -14)}</svg>`,
+  palco: `<svg viewBox="0 0 700 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="700" height="360" fill="#19141f"/>
+    <g fill="#f0bb4a"><path d="M120 0 20 300h190zM350 0 230 300h240zM580 0 490 300h190z" opacity=".3"/><path d="M120 0 230 300h180zM580 0 290 300h180z" opacity=".2"/></g>
+    <rect y="0" width="700" height="14" fill="#3a3145"/>${[120, 350, 580].map(x => `<path d="M${x - 22} 10h44l-8 34h-28z" fill="#51445f"/><ellipse cx="${x}" cy="44" rx="16" ry="6" fill="#fff3cf"/>`).join('')}
+    <path d="M0 262h700v98H0z" fill="#4b2f4f"/><path d="M0 262h700v12H0z" fill="#f0bb4a"/>
+    <g fill="#fff3cf"><circle cx="350" cy="150" r="19"/><path d="M318 262l8-76q24-14 48 0l8 76z"/><path d="M372 184l40-52 9 7-38 62z"/></g><path d="M411 134l14-20 9 6-14 20z" fill="#51445f"/>
+    <g fill="#0c090f">${Array.from({ length: 15 }, (_, i) => { const x = i * 50, y = 312 + (i * 37 % 26); return `<circle cx="${x}" cy="${y}" r="19"/><path d="M${x - 33} 380q0-46 33-46t33 46z"/>` + (i % 4 == 1 ? `<path d="M${x + 18} ${y + 30}l10-72h11l-5 78z"/>` : ''); }).join('')}</g></svg>`,
+};
+
+/* ---------- trabalhos ---------- */
+$('#cases').innerHTML = S.cases.map(c => caixa('case', c.link, c.nome,
+  `<img src="img/${esc(c.capa)}" alt="Capa do vídeo de ${esc(c.nome)}"><b>${esc(c.numero)} <small>${esc(c.medida)}</small></b><strong>${esc(c.nome)}</strong><span>${esc(c.fizemos)}</span>`)).join('');
+$('#coberturas').innerHTML = S.coberturas.map(c => caixa('cob', c.link, c.nome,
+  (c.capa ? `<img src="img/${esc(c.capa)}" alt="Cobertura: ${esc(c.nome)}" loading="lazy">` : DES[c.desenho] || DES.palco) +
+  `<div><h3>${esc(c.nome)}</h3>${c.texto ? `<p>${esc(c.texto)}</p>` : ''}</div>`)).join('');
+$('#tipo').innerHTML = [...S.coberturas.map(c => c.nome), 'Outro'].map(n => `<option>${esc(n)}</option>`).join('');
+
+const t = $('#cases'), ant = $('#ant'), prox = $('#prox');
+const passo = d => t.scrollBy({ left: d * t.clientWidth * .6, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+const pontas = () => { ant.disabled = t.scrollLeft < 8; prox.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8; };
+ant.onclick = () => passo(-1); prox.onclick = () => passo(1);
+t.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); passo(d); } });
+t.addEventListener('scroll', pontas, { passive: true }); addEventListener('resize', pontas); addEventListener('load', pontas); pontas();
+
+/* ---------- contato ---------- */
+const ids = ['nome', 'perfil', 'plano', 'tipo', 'data', 'cidade', 'msg'], v = i => $('#' + i).value.trim();
+const servico = () => $('[name=servico]:checked').value;
+const aviso = $('#aviso'), padrao = aviso.textContent;
+const fala = (txt, erro) => { aviso.textContent = txt; aviso.classList.toggle('erro', !!erro); };
+const texto = () => {
+  const l = [`Oi! ${v('nome') ? `Aqui é ${v('nome')}. ` : ''}` + (servico() === 'conteudo' ? 'Quero falar sobre criação de conteúdo.' : 'Quero uma cobertura real time.')];
+  const add = (r, x) => x && l.push(`${r}: ${x}`);
+  if (servico() === 'conteudo') { add('Perfil', v('perfil')); add('Plano', v('plano')); }
+  else { add('Evento', v('tipo')); add('Data', v('data').split('-').reverse().join('/')); add('Cidade', v('cidade')); }
+  if (v('msg')) l.push('', v('msg'));
+  return l.join('\n');
+};
+const atualiza = () => {
+  const s = servico();
+  $$('[data-g]').forEach(g => g.hidden = g.dataset.g !== s);
+  $('#rot').textContent = s === 'conteudo' ? 'O que você quer comunicar?' : 'Conte sobre o evento';
+  $('#balao').textContent = texto();
+  if (S.whatsapp) { $('#enviar').href = `https://wa.me/${S.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(texto())}`; $('#enviar').target = '_blank'; $('#enviar').rel = 'noopener'; }
+  try { sessionStorage.rascunho = JSON.stringify({ s, c: ids.map(i => $('#' + i).value) }); } catch {}
+};
+const escolhe = s => { $('#s-' + s).checked = true; };
+try { const r = JSON.parse(sessionStorage.rascunho); escolhe(r.s); ids.forEach((id, i) => $('#' + id).value = r.c[i]); } catch {}
+$('#form').addEventListener('input', () => { if (v('nome')) $('#nome').removeAttribute('aria-invalid'); fala(padrao); atualiza(); });
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#enviar').click(); });
+$$('[data-servico]').forEach(a => a.addEventListener('click', () => { escolhe(a.dataset.servico); if (a.dataset.plano) $('#plano').value = a.dataset.plano; fala(padrao); atualiza(); }));
+$('#enviar').addEventListener('click', e => {
+  if (!v('nome')) { e.preventDefault(); $('#nome').setAttribute('aria-invalid', 'true'); $('#nome').focus(); return fala('Falta o seu nome.', true); }
+  if (!S.whatsapp) { e.preventDefault(); fala('Prévia do site: o número do WhatsApp ainda não foi cadastrado, então nada foi enviado.', true); }
+});
+atualiza();
+
+/* ---------- telas: início, criação de conteúdo e real time ---------- */
+const DONO = { inicio: 'inicio', quem: 'inicio', conteudo: 'conteudo', planos: 'conteudo', realtime: 'realtime' };
+const TIT = { inicio: 'Cocriamos', conteudo: 'Criação de conteúdo | Cocriamos', realtime: 'Real time | Cocriamos' };
+const abre = () => {
+  const h = location.hash.slice(1), tela = DONO[h] || (h === 'contato' ? document.body.dataset.v : 'inicio');
+  document.body.dataset.v = tela; document.title = TIT[tela];
+  $$('.nav nav a').forEach(a => a.hash === '#' + tela ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (h === tela && tela !== 'inicio') { escolhe(tela); fala(padrao); atualiza(); }
+  if (['quem', 'planos', 'contato'].includes(h)) $('#' + h).scrollIntoView();
+  else scrollTo({ top: 0, behavior: 'instant' });
+  pontas();
+};
+addEventListener('hashchange', abre); if (location.hash) abre();
+}
