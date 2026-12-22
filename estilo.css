@@ -344,4 +344,13 @@ mark{color:inherit;background:linear-gradient(#ffe48f,#ffe48f) no-repeat 0 60%/c
 /* início: esteira de stories no cartão do real time */
 .servico.foto{display:flex;flex-direction:column;background:#000}.servico.foto::before{content:none}
 .servico.foto>div:not(.leque){position:static;padding-bottom:0;background:none}
-.rt-fita{flex:1;min-height:0;width:100%;height:0;margin-top:34px;object-fit:cover;object-position:50% 0;background:#000}
+.servico .rt-fita{position:relative;inset:auto;display:block;width:auto;height:auto;flex:1 0 auto;aspect-ratio:880/512;margin:34px 0 0;overflow:hidden;background:#000}
+.servico .rt-fita>:is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;transform:none;object-fit:cover;object-position:50% 0}
+.rt-fita>video{opacity:0}.rt-fita>.vs-viva{opacity:1}
+.vs-tela{background:#111 50%/cover no-repeat}.vs-video{opacity:0}.vs-video.vs-pinta{opacity:1}
+@media(max-width:860px) and (orientation:portrait){.vs-tela{background-size:contain}}
+
+/* quatro mãos: uma esquerda e uma direita de cada, com os polegares para dentro */
+.m1,.m3{flex-direction:row-reverse;right:calc(50% + 12px)}.m2,.m4{left:calc(50% + 12px)}
+.m2 svg,.m3 svg{scale:-1 1}.m1 b,.m3 b{margin:0 -3px 0 0}
+.mao .dedos{fill:none;stroke:#fff;stroke-width:1.800;stroke-linecap:round}.mao.g .dedos{fill:none;stroke:var(--ink)}

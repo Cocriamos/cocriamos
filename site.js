@@ -52,14 +52,19 @@ $('#coberturas').innerHTML = S.coberturas.map((c, i) => {
 }).join('');
 $$('.st').forEach(s => ['pointerenter', 'click'].forEach(ev => s.addEventListener(ev, () => $$('.st').forEach(o => o.classList.toggle('on', o === s)))));
 
+/* mostra o vídeo só quando a primeira imagem dele já está pronta; até lá fica a capa por baixo, sem piscar */
+const aoPintar = (v, f) => { v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : v.addEventListener('timeupdate', f, { once: true }); };
+
 /* as prévias (sem som) só baixam e rodam quando estão na tela */
 {
   const visiveis = new Set();
-  const roda = v => { if (!v.src) v.src = v.dataset.src; v.muted = true; v.play().then(() => v.classList.add('vs-viva')).catch(() => {}); };
-  const ve = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: na }) => {
+  const roda = v => { if (!v.src) { v.src = v.dataset.src; aoPintar(v, () => v.classList.add('vs-viva')); } v.muted = true; v.play().catch(() => {}); };
+  const ve = l => l.forEach(({ target: v, isIntersecting: na }) => {
     if (na) { visiveis.add(v); if (!$('#vs').open) roda(v); } else { visiveis.delete(v); v.pause(); }
-  }), { threshold: .3 });
-  $$('.vs-previa').forEach(v => ve.observe(v));
+  });
+  /* a da página inicial (data-cedo) já começa antes de chegar na tela */
+  const perto = new IntersectionObserver(ve, { rootMargin: '700px 0px' }), dentro = new IntersectionObserver(ve, { threshold: .3 });
+  $$('.vs-previa').forEach(v => ('cedo' in v.dataset ? perto : dentro).observe(v));
   /* no modo de pouca energia o celular segura o vídeo até o primeiro toque; ao fechar os stories, volta a rodar */
   const retoma = () => { if (!$('#vs').open) visiveis.forEach(v => v.paused && roda(v)); };
   ['touchend', 'click'].forEach(e => addEventListener(e, retoma, { passive: true }));
@@ -68,7 +73,7 @@ $$('.st').forEach(s => ['pointerenter', 'click'].forEach(ev => s.addEventListene
 
 /* visualizador em tela cheia, no jeito do Instagram */
 {
-  const cx = $('#vs'), vid = $('.vs-video'), img = $('.vs-foto'), barras = $('.vs-barras'), som = $('.vs-som'), FOTO = 6000;
+  const cx = $('#vs'), tela = $('.vs-tela'), vid = $('.vs-video'), img = $('.vs-foto'), barras = $('.vs-barras'), som = $('.vs-som'), FOTO = 6000;
   const prox1 = document.createElement('video'); prox1.muted = true; prox1.preload = 'auto';
   let lista = [], n = 0, mudo = false, pausa = false, t0 = 0, passou = 0, quadro = 0, dono = null, saindo = false, alturaY = 0, desceu = 0, seguro = 0;
   const ehFoto = () => !/\.mp4$/i.test(lista[n]);
@@ -80,9 +85,13 @@ $$('.st').forEach(s => ['pointerenter', 'click'].forEach(ev => s.addEventListene
     [...barras.children].forEach((b, k) => b.style.setProperty('--v', k < n ? 1 : 0));
     img.hidden = !foto; vid.hidden = foto; pintaSom();
     if (foto) { vid.pause(); vid.removeAttribute('src'); vid.load(); img.src = src; }
-    else { vid.poster = src.replace(/mp4$/i, 'webp'); vid.src = src; vid.muted = mudo; toca(); }
+    else {
+      vid.classList.remove('vs-pinta'); tela.style.backgroundImage = `url("${src.replace(/mp4$/i, 'webp')}")`;
+      vid.src = src; vid.muted = mudo; toca();
+      aoPintar(vid, () => { if (vid.getAttribute('src') === src) vid.classList.add('vs-pinta'); });
+    }
     $('.vs-conta').textContent = `Story ${n + 1} de ${lista.length}`;
-    if (lista[n + 1] && /\.mp4$/i.test(lista[n + 1])) { prox1.src = 'stories/' + lista[n + 1]; }
+    if (lista[n + 1] && /\.mp4$/i.test(lista[n + 1])) { prox1.src = 'stories/' + lista[n + 1]; new Image().src = prox1.src.replace(/mp4$/i, 'webp'); }
   };
   const anda = d => { if (saindo) return; const i = n + d; if (i >= lista.length) fecha(); else mostra(Math.max(0, i)); };
   const para = p => { if (p === pausa) return; pausa = p; if (ehFoto()) { if (p) passou += performance.now() - t0; else t0 = performance.now(); } else p ? vid.pause() : toca(); };
