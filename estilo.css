@@ -204,7 +204,8 @@ footer b{color:var(--ink);margin-right:6px}footer nav{display:flex;flex-wrap:wra
 .m3,.m4{top:calc(100% + 6px);align-items:flex-end}
 .m1,.m3{right:calc(50% + 26px)}.m2,.m4{left:calc(50% + 26px)}
 @media(max-width:680px){.maos{padding:50px 0 56px}.linha2{display:block}.mao svg{width:32px}.mao b{font-size:13px;padding:7px 10px}.m1,.m2{bottom:calc(100% + 1.06em)}.m1,.m3{right:calc(50% + 14px)}.m2,.m4{left:calc(50% + 14px)}}
-@media(prefers-reduced-motion:no-preference){.mao{animation:flutua 4.2s ease-in-out infinite alternate}.m2{animation-duration:5s;animation-delay:-2.1s}.m3{animation-duration:4.700s;animation-delay:-3.400s}.m4{animation-duration:5.400s;animation-delay:-1.200s}@keyframes flutua{from{transform:translate(-3px,3px) rotate(-3deg)}50%{transform:translate(3px,-4px) rotate(2deg)}to{transform:translate(-1px,-9px) rotate(4deg)}}.m3,.m4{animation-name:flutuab}@keyframes flutuab{from{transform:translate(3px,-2px) rotate(3deg)}50%{transform:translate(-3px,5px) rotate(-2deg)}to{transform:translate(2px,9px) rotate(-4deg)}}}
+/* flutuam sempre, até com "reduzir movimento": é um balanço de poucos pixels */
+@media all{.mao{animation:flutua 4.2s ease-in-out infinite alternate}.m2{animation-duration:5s;animation-delay:-2.1s}.m3{animation-duration:4.700s;animation-delay:-3.400s}.m4{animation-duration:5.400s;animation-delay:-1.200s}@keyframes flutua{from{transform:translate(-3px,3px) rotate(-3deg)}50%{transform:translate(3px,-4px) rotate(2deg)}to{transform:translate(-1px,-9px) rotate(4deg)}}.m3,.m4{animation-name:flutuab}@keyframes flutuab{from{transform:translate(3px,-2px) rotate(3deg)}50%{transform:translate(-3px,5px) rotate(-2deg)}to{transform:translate(2px,9px) rotate(-4deg)}}}
 
 /* dar luz aos bons */
 .luz{background:#060607;color:#fff;--ang:0deg;--lamp:clamp(150px,27vh,270px)}.luz.viva{height:250vh}
