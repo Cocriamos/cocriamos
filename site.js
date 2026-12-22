@@ -92,11 +92,38 @@ const mira = a => {
   clearTimeout(troca);
   if (calmo) { luz.classList.add('luz-vira'); troca = setTimeout(vira, 320); } else vira();
 };
+/* no toque, cada arrasto avança no máximo uma etapa: luz e história, depois números, depois o resto da página */
+const dedo = matchMedia('(pointer:coarse) and (max-width:860px)').matches, LIVRE = 9;
+let teto = LIVRE, real = -1, etapa = -1, base = -1, aberta = false, abre2 = 0, tocando = false, movendo = false, parou = 0;
+const encaixa = () => {
+  const r = luz.getBoundingClientRect(), fora = real === 3;
+  if (tocando || teto === LIVRE || !r.height || etapa < 1 || (fora ? etapa === 3 : r.top > 52)) return;
+  const falta = etapa === 1 ? r.top - 52 : r.bottom - innerHeight;   // com a cena presa na tela, este ajuste não se vê
+  if (Math.abs(falta) > 1) scrollTo({ top: scrollY + falta, behavior: 'instant' });
+};
+if (dedo) {
+  const espera = () => { clearTimeout(parou); parou = setTimeout(encaixa, 130); };
+  addEventListener('touchstart', () => { tocando = true; movendo = false; clearTimeout(parou); }, { passive: true });
+  addEventListener('touchmove', () => { if (!movendo) { movendo = true; base = etapa; teto = real > etapa ? teto : Math.max(1, etapa + 1); } }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(e => addEventListener(e, ev => { tocando = ev.touches.length > 0; espera(); }, { passive: true }));
+  addEventListener('scroll', espera, { passive: true });
+  addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) teto = LIVRE; }, true);
+  addEventListener('hashchange', () => { teto = LIVRE; });
+}
 const rola = () => {
   const vh = innerHeight;
   $$('[data-cena]').forEach(e => { const r = e.getBoundingClientRect(); if (r.height) e.style.setProperty('--p', calmo ? 1 : lim((vh - r.top) / (vh / 2 + r.height / 2)).toFixed(3)); });
   const r = luz.getBoundingClientRect(); if (!r.height) return;
-  const p = lim((52 - r.top) / (r.height - vh + 52)), passo = r.top > vh * .62 ? -1 : r.top > vh * .12 ? 0 : p < .36 ? 1 : p < .7 ? 2 : 3;
+  const p = lim((52 - r.top) / (r.height - vh + 52));
+  let passo = r.top > vh * .62 ? -1 : r.top > vh * .12 ? 0 : p < .36 ? 1 : p < .7 ? 2 : 3;
+  if (dedo) {
+    real = passo < 1 ? passo : r.bottom < vh * .8 ? 3 : p < (base >= 2 ? .78 : .2) ? 1 : 2;
+    passo = etapa = Math.min(real, teto);
+    if (real === 3 && etapa < 3 && !tocando) encaixa();
+    if (passo < 2) { clearTimeout(abre2); abre2 = 0; aberta = false; }
+    else if (!abre2) abre2 = setTimeout(() => { aberta = true; rola(); }, 2600);
+    passo = passo >= 2 ? (aberta ? 3 : 2) : passo;
+  }
   luz.classList.toggle('acesa', passo >= 0); luz.classList.toggle('toda', passo === 3);
   luz.classList.toggle('luz-esq', passo >= 1); luz.classList.toggle('luz-dir', passo >= 2);
   mira(innerWidth <= 860 ? [0, 0, 17, -17, 0][passo + 1] : [0, 0, 27, -27, 0][passo + 1]);
