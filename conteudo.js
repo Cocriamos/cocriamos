@@ -26,7 +26,7 @@ window.SITE = {
     { nome: 'Festa de 15 anos',  texto: 'Do backstage à volta para casa.', capa: 'stories/festa-de-15-capa.webp', previa: 'stories/festa-de-15-previa.mp4', desenho: '', link: '',
       stories: [
         'festa-de-15-1.mp4', 'festa-de-15-2.mp4', 'festa-de-15-3.mp4', 'festa-de-15-4.mp4', 'festa-de-15-5.mp4',
-        'festa-de-15-6.mp4', 'festa-de-15-7.mp4', 'festa-de-15-8.mp4', 'festa-de-15-10.mp4', 'festa-de-15-11.mp4',
+        'festa-de-15-6.mp4', 'festa-de-15-7.mp4', 'festa-de-15-8.mp4', 'festa-de-15-9.mp4', 'festa-de-15-10.mp4', 'festa-de-15-11.mp4',
         'festa-de-15-12.mp4', 'festa-de-15-13.mp4', 'festa-de-15-14.mp4', 'festa-de-15-15.mp4', 'festa-de-15-16.mp4',
         'festa-de-15-17.mp4',
       ] },
