@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://cocriamos.com.br/">
 <meta property="og:image" content="https://cocriamos.com.br/compartilhar.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=7">
+<link rel="stylesheet" href="estilo.css?v=8">
 </head>
 <body data-v="inicio">
 <header class="nav">
@@ -157,7 +157,20 @@
 </main>
 
 <footer><p><b>Cocriamos</b> Criação de conteúdo e cobertura de eventos.</p><nav aria-label="Rodapé"><a href="#conteudo">Conteúdo</a><a href="#realtime">Real time</a><a href="#contato">Contato</a></nav><p>© 2026 Cocriamos</p></footer>
-<script src="conteudo.js?v=2"></script>
-<script src="site.js?v=7"></script>
+<dialog id="vs" aria-label="Stories da cobertura">
+  <div class="vs-tela">
+    <video class="vs-video" playsinline></video><img class="vs-foto" alt="Story da cobertura" hidden>
+    <div class="vs-toque"></div>
+    <div class="vs-alto"><div class="vs-barras" aria-hidden="true"></div>
+      <div class="vs-linha"><span class="vs-nome"></span>
+        <button type="button" class="vs-som" aria-label="Tirar o som" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="vs-onda" d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path class="vs-x" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+        <button type="button" class="vs-fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+    <span class="vs-conta" aria-live="polite"></span>
+  </div>
+  <button type="button" class="vs-lado vs-ant" aria-label="Story anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button type="button" class="vs-lado vs-prox" aria-label="Próximo story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</dialog>
+<script src="conteudo.js?v=3"></script>
+<script src="site.js?v=8"></script>
 </body>
 </html>

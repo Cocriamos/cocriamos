@@ -44,8 +44,95 @@ const regua = $('#regua'), corta = () => $('#comp').style.setProperty('--p', reg
 regua.addEventListener('input', corta); corta();
 
 /* ---------- coberturas: stories ---------- */
-$('#coberturas').innerHTML = S.coberturas.map((c, i) => `<article class="st${i ? '' : ' on'}">${c.capa ? `<img src="${esc(c.capa)}" alt="" loading="lazy">` : DES[c.desenho] || DES.palco}<div><h3>${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.nome)}</a>` : esc(c.nome)}</h3>${c.texto ? `<p>${esc(c.texto)}</p>` : ''}</div></article>`).join('');
+const nst = c => (c.stories || []).length;
+$('#coberturas').innerHTML = S.coberturas.map((c, i) => {
+  const titulo = nst(c) ? `<button type="button" class="vs-abre" data-i="${i}" aria-label="Ver stories: ${esc(c.nome)}">${esc(c.nome)}</button>`
+    : c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.nome)}</a>` : esc(c.nome);
+  return `<article class="st${i ? '' : ' on'}">${c.capa ? `<img src="${esc(c.capa)}" alt="" loading="lazy">` : DES[c.desenho] || DES.palco}${c.previa ? `<video class="vs-previa" data-src="${esc(c.previa)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}<div><h3>${titulo}</h3>${c.texto ? `<p>${esc(c.texto)}</p>` : ''}${nst(c) ? `<span class="vs-selo" aria-hidden="true">${nst(c) > 1 ? `Ver ${nst(c)} stories` : 'Ver story'}</span>` : ''}</div></article>`;
+}).join('');
 $$('.st').forEach(s => ['pointerenter', 'click'].forEach(ev => s.addEventListener(ev, () => $$('.st').forEach(o => o.classList.toggle('on', o === s)))));
+
+/* a prévia do cartão só baixa e roda quando está na tela */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const ve = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: na }) => {
+    if (!na) return v.pause();
+    if (!v.src) v.src = v.dataset.src;
+    v.muted = true; v.play().then(() => v.classList.add('vs-viva')).catch(() => {});
+  }), { threshold: .3 });
+  $$('.vs-previa').forEach(v => ve.observe(v));
+}
+
+/* visualizador em tela cheia, no jeito do Instagram */
+{
+  const cx = $('#vs'), vid = $('.vs-video'), img = $('.vs-foto'), barras = $('.vs-barras'), som = $('.vs-som'), FOTO = 6000;
+  const prox1 = document.createElement('video'); prox1.muted = true; prox1.preload = 'auto';
+  let lista = [], n = 0, mudo = false, pausa = false, t0 = 0, passou = 0, quadro = 0, dono = null, desceu = 0, seguro = 0;
+  const ehFoto = () => !/\.mp4$/i.test(lista[n]);
+  const pintaSom = () => { som.setAttribute('aria-pressed', !mudo); som.setAttribute('aria-label', mudo ? 'Ligar o som' : 'Tirar o som'); som.hidden = ehFoto(); };
+  const toca = () => vid.play().catch(e => { if (e.name === 'NotAllowedError' && !vid.muted) { mudo = vid.muted = true; pintaSom(); vid.play().catch(() => {}); } });
+  const mostra = i => {
+    n = i; passou = 0; t0 = performance.now(); pausa = false;
+    const src = 'stories/' + lista[n], foto = ehFoto();
+    [...barras.children].forEach((b, k) => b.style.setProperty('--v', k < n ? 1 : 0));
+    img.hidden = !foto; vid.hidden = foto; pintaSom();
+    if (foto) { vid.pause(); vid.removeAttribute('src'); vid.load(); img.src = src; }
+    else { vid.poster = src.replace(/mp4$/i, 'webp'); vid.src = src; vid.muted = mudo; toca(); }
+    $('.vs-conta').textContent = `Story ${n + 1} de ${lista.length}`;
+    if (lista[n + 1] && /\.mp4$/i.test(lista[n + 1])) { prox1.src = 'stories/' + lista[n + 1]; }
+  };
+  const anda = d => { const i = n + d; if (i >= lista.length) fecha(); else mostra(Math.max(0, i)); };
+  const para = p => { if (p === pausa) return; pausa = p; if (ehFoto()) { if (p) passou += performance.now() - t0; else t0 = performance.now(); } else p ? vid.pause() : toca(); };
+  const gira = () => {
+    if (!cx.open) return;
+    const f = ehFoto() ? (passou + (pausa ? 0 : performance.now() - t0)) / FOTO : vid.duration ? vid.currentTime / vid.duration : 0;
+    barras.children[n].style.setProperty('--v', Math.min(1, f));
+    if (ehFoto() && f >= 1) anda(1);
+    quadro = requestAnimationFrame(gira);
+  };
+  const abre = b => {
+    const c = S.coberturas[b.dataset.i]; dono = b; lista = c.stories; mudo = false;
+    $('.vs-nome').textContent = c.nome; barras.innerHTML = '<i></i>'.repeat(lista.length);
+    $$('.vs-previa').forEach(v => v.pause());
+    cx.showModal(); document.documentElement.classList.add('vs-trava');
+    history.pushState({ vs: 1 }, ''); mostra(0); quadro = requestAnimationFrame(gira);
+  };
+  const some = () => {
+    if (!cx.open) return; cx.close(); cancelAnimationFrame(quadro); vid.pause(); vid.removeAttribute('src'); vid.load(); prox1.removeAttribute('src'); prox1.load();
+    document.documentElement.classList.remove('vs-trava'); dono?.focus({ preventScroll: true });
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $$('.vs-viva').forEach(v => v.play().catch(() => {}));
+  };
+  /* fechar volta no histórico, para o "voltar" do celular também só fechar os stories */
+  const fecha = () => { if (history.state?.vs) history.back(); else some(); };
+  addEventListener('popstate', some);
+  if (history.state?.vs) history.replaceState(null, '');
+  $$('.vs-abre').forEach(b => b.addEventListener('click', () => abre(b)));
+  vid.addEventListener('ended', () => anda(1));
+  vid.addEventListener('error', () => { if (cx.open && vid.getAttribute('src')) anda(1); });
+  cx.addEventListener('cancel', e => { e.preventDefault(); fecha(); });
+  cx.addEventListener('click', e => { if (e.target === cx) fecha(); });
+  $('.vs-fecha').onclick = fecha; $('.vs-ant').onclick = () => anda(-1); $('.vs-prox').onclick = () => anda(1);
+  som.onclick = () => { mudo = !mudo; vid.muted = mudo; pintaSom(); };
+  addEventListener('keydown', e => {
+    if (!cx.open) return;
+    if (e.key === 'ArrowRight') anda(1); else if (e.key === 'ArrowLeft') anda(-1);
+    else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); para(!pausa); }
+  });
+  document.addEventListener('visibilitychange', () => { if (cx.open) para(document.hidden); });
+  /* tocar na esquerda volta, na direita avança; segurar pausa; arrastar para baixo fecha */
+  const area = $('.vs-toque'); let x0 = 0, y0 = 0;
+  area.addEventListener('pointerdown', e => { if (e.button) return; area.setPointerCapture(e.pointerId); desceu = performance.now(); x0 = e.clientX; y0 = e.clientY; clearTimeout(seguro); seguro = setTimeout(() => { para(true); cx.classList.add('vs-segura'); }, 220); });
+  const solta = e => {
+    clearTimeout(seguro); cx.classList.remove('vs-segura'); if (!desceu) return;
+    const dt = performance.now() - desceu, dx = e.clientX - x0, dy = e.clientY - y0; desceu = 0;
+    if (e.type === 'pointercancel') return para(false);
+    if (dy > 90 && dy > Math.abs(dx)) return fecha();
+    if (Math.abs(dx) > 50) return anda(dx < 0 ? 1 : -1);
+    if (dt < 260) { const r = area.getBoundingClientRect(); return anda(e.clientX - r.left < r.width * .33 ? -1 : 1); }
+    para(false);
+  };
+  area.addEventListener('pointerup', solta); area.addEventListener('pointercancel', solta);
+  area.addEventListener('contextmenu', e => e.preventDefault());
+}
 $('#tipo').innerHTML = [...S.coberturas.map(c => c.nome), 'Outro'].map(n => `<option>${esc(n)}</option>`).join('');
 
 /* ---------- contato ---------- */

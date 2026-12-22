@@ -19,11 +19,21 @@ window.SITE = {
     { nome: 'Penoni',        capa: 'penoni.jpg',       numero: '4.374',    medida: 'curtidas',      fizemos: 'Roteiro e direcionamentos',         valor: null, foco: '50% 0%', link: '' },
   ],
 
-  /* desenho: ilustração usada enquanto não houver capa (porca, formatura ou palco) */
+  /* desenho: ilustração usada enquanto não houver capa (porca, formatura ou palco)
+     previa: vídeo curto e sem som que roda no cartão (opcional)
+     stories: arquivos da pasta "stories", na ordem em que passam. Para tirar um, apague o nome dele. */
   coberturas: [
-    { nome: 'Festa de 15 anos',  texto: 'Festa de 15 country, com 1,6 milhão de visualizações.', capa: 'dubflow.jpg', desenho: '',          link: '' },
-    { nome: 'Funeral da porca',  texto: '', capa: '', desenho: 'porca',     link: '' },
-    { nome: 'Formaturas',        texto: '', capa: '', desenho: 'formatura', link: '' },
-    { nome: 'Eventos',           texto: '', capa: '', desenho: 'palco',     link: '' },
+    { nome: 'Festa de 15 anos',  texto: 'Festa de 15 country, com 1,6 milhão de visualizações.', capa: 'dubflow.jpg', desenho: '', link: '',
+      stories: ['festa-de-15-15.mp4', 'festa-de-15-16.mp4', 'festa-de-15-17.mp4'] },
+    { nome: 'Funeral da porca',  texto: '', capa: 'stories/funeral-da-porca-capa.webp', desenho: 'porca', link: '',
+      stories: ['funeral-da-porca-1.jpg'] },
+    { nome: 'Formaturas',        texto: '', capa: '', desenho: 'formatura', link: '', stories: [] },
+    { nome: 'Eventos',           texto: 'Party Hard, da abertura às 8h da manhã.', capa: 'stories/eventos-capa.webp', previa: 'stories/eventos-previa.mp4', desenho: 'palco', link: '',
+      stories: [
+        'eventos-1.mp4', 'eventos-2.mp4', 'eventos-3.mp4', 'eventos-4.mp4', 'eventos-5.mp4', 'eventos-6.mp4',
+        'eventos-7.mp4', 'eventos-8.mp4', 'eventos-9.mp4', 'eventos-10.mp4', 'eventos-11.mp4', 'eventos-12.mp4',
+        'eventos-13.mp4', 'eventos-14.mp4', 'eventos-15.mp4', 'eventos-16.mp4', 'eventos-17.mp4', 'eventos-18.mp4',
+        'eventos-19.mp4', 'eventos-20.mp4', 'eventos-21.mp4', 'eventos-22.mp4',
+      ] },
   ],
 };
