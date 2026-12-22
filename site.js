@@ -88,9 +88,9 @@ luz.classList.add('viva');
 let alvo = 0, troca = 0;
 const mira = a => {
   if (a === alvo) return; alvo = a;
-  const vira = () => { luz.style.setProperty('--ang', a + 'deg'); luz.classList.remove('troca'); };
+  const vira = () => { luz.style.setProperty('--ang', a + 'deg'); luz.classList.remove('luz-vira'); };
   clearTimeout(troca);
-  if (calmo) { luz.classList.add('troca'); troca = setTimeout(vira, 320); } else vira();
+  if (calmo) { luz.classList.add('luz-vira'); troca = setTimeout(vira, 320); } else vira();
 };
 const rola = () => {
   const vh = innerHeight;
