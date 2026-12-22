@@ -146,6 +146,8 @@ const aoPintar = (v, f) => { v.requestVideoFrameCallback ? v.requestVideoFrameCa
   };
   area.addEventListener('pointerup', solta); area.addEventListener('pointercancel', solta);
   area.addEventListener('contextmenu', e => e.preventDefault());
+  /* sem isto, um arrasto rápido deixa um embalo que engole o próximo toque na página */
+  area.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 }
 $('#tipo').innerHTML = [...S.coberturas.map(c => c.nome), 'Outro'].map(n => `<option>${esc(n)}</option>`).join('');
 
