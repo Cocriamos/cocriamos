@@ -308,14 +308,10 @@ mark{color:inherit;background:linear-gradient(#ffe48f,#ffe48f) no-repeat 0 60%/c
 .historia p{text-wrap:pretty}
 @media(max-width:860px){.luz h2{font-size:min(11.500vw,92px);white-space:nowrap}}
 
-/* no toque, a rolagem para em cada etapa da luz, mesmo com um arrasto forte */
-.parada{display:none}
+/* no toque, a cena ocupa menos rolagem; a página corre livre, sem paradas */
 @media(max-width:860px) and (pointer:coarse){
-  html{scroll-snap-type:y proximity}
   .luz{position:relative}.luz.viva{height:195vh;height:195svh}
   #quem{scroll-margin-top:0}
-  .parada{display:block;position:absolute;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-stop:always}
-  .p-historia{top:0;scroll-snap-align:start}.p-numeros{bottom:0;scroll-snap-align:end}
 }
 
 /* stories: cartão e visualizador */
@@ -474,3 +470,8 @@ body[data-v=anuncios] [data-em]:not([data-em=anuncios]){display:none!important}
 .nq{white-space:nowrap}
 @media(min-width:861px){.luz{--lamp:clamp(110px,22vh,260px)}.luz h2{font-size:clamp(46px,min(8.600vw,12.500vh),120px)}.cena{padding-bottom:clamp(20px,4.500vh,64px)}
   .historia p{font-size:clamp(12.500px,min(1.350vw,2.100vh),18px);line-height:1.48}.historia .lema{font-size:clamp(17px,min(1.900vw,2.900vh),26px)}.historia p+p{margin-top:.7em}.historia blockquote{margin:.7em 0 1em}}
+/* rolagem rápida: a luz e os textos trocam na hora, para ninguém ficar esperando */
+.luz.luz-voa :is(.ligada,.feixe,.foco,.chao,h2,.historia,.feitos),.luz.luz-voa .feixe::after,.luz.viva.luz-voa .feitos>div{transition-duration:.12s!important;transition-delay:0s!important}
+.luz.luz-voa .foco{animation:none!important}
+@media(max-width:860px){.luz.viva.luz-voa :is(.historia,.feitos){transition-duration:.05s!important}
+  .luz.viva.luz-voa.luz-esq:not(.luz-dir) .historia,.luz.viva.luz-voa.luz-dir .feitos{transition-duration:.12s!important;transition-delay:.07s!important}}
