@@ -463,3 +463,8 @@ body[data-v=anuncios] [data-em]:not([data-em=anuncios]){display:none!important}
 @media(max-width:374px){.nav{padding-inline:12px;gap:2px}.nav nav a{font-size:13px;padding-inline:6px}.nav .mini{padding-inline:11px}}
 @media(max-width:860px){.rasga{width:min(400px,88%)}}
 @media(max-width:374px){.servico p{font-size:17px}}
+/* seis formatos: uma linha no computador, três por linha no tablet, dois no celular */
+.formatos{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.formatos h3{font-size:18px;line-height:1.2}
+@media(min-width:1001px){.fm svg{width:38px;height:38px;padding:11px 9px 11px 11px}}
+@media(max-width:1000px){.formatos{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 16px}}
+@media(max-width:600px){.formatos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.formatos h3{font-size:17px}}
