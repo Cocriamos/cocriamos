@@ -154,7 +154,7 @@ const aoPintar = (v, f) => { v.requestVideoFrameCallback ? v.requestVideoFrameCa
   /* sem isto, um arrasto rápido deixa um embalo que engole o próximo toque na página */
   area.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 }
-$('#tipo').innerHTML = [...S.coberturas.map(c => c.nome), 'Outro'].map(n => `<option>${esc(n)}</option>`).join('');
+$('#tipo').innerHTML = ['Festa de 15 anos', 'Festa de aniversário', 'Formaturas', 'Eventos', 'Cobertura para DJ', 'Outro'].map(n => `<option>${esc(n)}</option>`).join('');
 
 /* ---------- contato ---------- */
 const ids = ['nome', 'perfil', 'tipo', 'data', 'cidade', 'msg', 'marca'], v = i => $('#' + i).value.trim();
@@ -180,6 +180,7 @@ const atualiza = () => {
 };
 const escolhe = s => { $('#s-' + s).checked = true; };
 try { const r = JSON.parse(sessionStorage.rascunho); escolhe(r.s); ids.forEach((id, i) => $('#' + id).value = r.c[i] || ''); } catch {}
+if ($('#tipo').selectedIndex < 0) $('#tipo').selectedIndex = 0;   // rascunho com uma opção que não existe mais
 $('#form').addEventListener('input', () => { if (v('nome')) $('#nome').removeAttribute('aria-invalid'); fala(padrao); atualiza(); });
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#enviar').click(); });
 $$('[data-servico]').forEach(a => a.addEventListener('click', () => { escolhe(a.dataset.servico); fala(padrao); atualiza(); }));
