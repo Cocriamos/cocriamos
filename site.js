@@ -55,7 +55,7 @@ $('#coberturas').innerHTML = S.coberturas.map((c, i) => {
 $$('.st').forEach(s => ['pointerenter', 'click'].forEach(ev => s.addEventListener(ev, () => $$('.st').forEach(o => o.classList.toggle('on', o === s)))));
 
 /* ---------- anúncios: um cartão por formato ---------- */
-$('#formatos').innerHTML = S.anuncios.map((c, i) => `<article><div class="fm"><img src="${esc(c.capa)}" alt="" loading="lazy"><video class="vs-previa" data-src="${esc(c.previa)}" muted loop playsinline preload="none" aria-hidden="true"></video><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l11 7-11 7z"/></svg></div><h3><button type="button" class="vs-abre" data-lista="anuncios" data-i="${i}" aria-label="Assistir: ${esc(c.nome)}">${esc(c.nome)}</button></h3></article>`).join('');
+$('#formatos').innerHTML = S.anuncios.map(c => `<article><div class="fm"><img src="${esc(c.capa)}" alt="" loading="lazy"><video class="vs-previa" data-src="${esc(c.previa)}" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>${esc(c.nome)}</h3></article>`).join('');
 
 /* mostra o vídeo só quando a primeira imagem dele já está pronta; até lá fica a capa por baixo, sem piscar */
 const aoPintar = (v, f) => { v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : v.addEventListener('timeupdate', f, { once: true }); };
@@ -108,7 +108,7 @@ const aoPintar = (v, f) => { v.requestVideoFrameCallback ? v.requestVideoFrameCa
     quadro = requestAnimationFrame(gira);
   };
   const abre = b => {
-    const c = S[b.dataset.lista || 'coberturas'][b.dataset.i]; dono = b; lista = c.stories; mudo = false;
+    const c = S.coberturas[b.dataset.i]; dono = b; lista = c.stories; mudo = false;
     $('.vs-nome').textContent = c.nome; barras.innerHTML = '<i></i>'.repeat(lista.length);
     $$('.vs-previa').forEach(v => v.pause());
     cx.showModal(); document.documentElement.classList.add('vs-trava');

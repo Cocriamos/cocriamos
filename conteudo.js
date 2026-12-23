@@ -52,13 +52,13 @@ window.SITE = {
       ] },
   ],
 
-  /* anuncios: os formatos da seção Criação de anúncios. Os arquivos ficam na pasta "stories". */
+  /* anuncios: os formatos da seção Criação de anúncios. Só passa um trecho curto, sem som. Os arquivos ficam na pasta "stories". */
   anuncios: [
-    { nome: 'Anúncios em motion',  capa: 'stories/anuncio-motion-capa.webp',   previa: 'stories/anuncio-motion-previa.mp4',   stories: ['anuncio-motion.mp4'] },
-    { nome: 'Anúncios UGC',        capa: 'stories/anuncio-ugc-2-capa.webp',    previa: 'stories/anuncio-ugc-2-previa.mp4',    stories: ['anuncio-ugc-2.mp4'] },
-    { nome: 'Anúncios estáticos',  capa: 'stories/anuncio-estatico-capa.webp', previa: 'stories/anuncio-estatico-previa.mp4', stories: ['anuncio-estatico.mp4'] },
-    { nome: 'Anúncios em vídeo',   capa: 'stories/anuncio-video-capa.webp',    previa: 'stories/anuncio-video-previa.mp4',    stories: ['anuncio-video.mp4'] },
-    { nome: 'Anúncios com IA',     capa: 'stories/anuncio-ia-capa.webp',       previa: 'stories/anuncio-ia-previa.mp4',       stories: ['anuncio-ia.mp4'] },
-    { nome: 'Anúncios ressignificados', capa: 'stories/anuncio-ressignificado-capa.webp', previa: 'stories/anuncio-ressignificado-previa.mp4', stories: ['anuncio-ressignificado.mp4'] },
+    { nome: 'Anúncios em motion',  capa: 'stories/anuncio-motion-capa.webp',   previa: 'stories/anuncio-motion-previa.mp4' },
+    { nome: 'Anúncios UGC',        capa: 'stories/anuncio-ugc-2-capa.webp',    previa: 'stories/anuncio-ugc-2-previa.mp4' },
+    { nome: 'Anúncios estáticos',  capa: 'stories/anuncio-estatico-capa.webp', previa: 'stories/anuncio-estatico-previa.mp4' },
+    { nome: 'Anúncios em vídeo',   capa: 'stories/anuncio-video-capa.webp',    previa: 'stories/anuncio-video-previa.mp4' },
+    { nome: 'Anúncios com IA',     capa: 'stories/anuncio-ia-capa.webp',       previa: 'stories/anuncio-ia-previa.mp4' },
+    { nome: 'Anúncios ressignificados', capa: 'stories/anuncio-ressignificado-capa.webp', previa: 'stories/anuncio-ressignificado-previa.mp4' },
   ],
 };
