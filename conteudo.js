@@ -38,7 +38,7 @@ window.SITE = {
         'festa-de-15-12.mp4', 'festa-de-15-13.mp4', 'festa-de-15-14.mp4', 'festa-de-15-15.mp4', 'festa-de-15-16.mp4',
         'festa-de-15-17.mp4',
       ] },
-    { nome: 'Formaturas',        texto: '', capa: 'stories/formaturas-capa.webp', previa: 'stories/formaturas-previa.mp4', desenho: 'formatura', link: '',
+    { nome: 'Formaturas',        texto: '', capa: 'stories/formaturas-capa.webp?v=2', previa: 'stories/formaturas-previa.mp4?v=2', desenho: 'formatura', link: '',
       stories: [
         'formaturas-1.mp4', 'formaturas-2.mp4', 'formaturas-3.mp4', 'formaturas-4.mp4', 'formaturas-5.mp4',
         'formaturas-6.mp4', 'formaturas-7.mp4', 'formaturas-8.mp4', 'formaturas-9.mp4',
