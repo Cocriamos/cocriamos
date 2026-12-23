@@ -310,7 +310,7 @@ mark{color:inherit;background:linear-gradient(#ffe48f,#ffe48f) no-repeat 0 60%/c
 
 /* no toque, a cena ocupa menos rolagem; a página corre livre, sem paradas */
 @media(max-width:860px) and (pointer:coarse){
-  .luz{position:relative}.luz.viva{height:195vh;height:195svh}
+  .luz{position:relative}.luz.viva{height:350vh;height:350svh;overflow-anchor:none}
   #quem{scroll-margin-top:0}
 }
 

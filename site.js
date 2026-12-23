@@ -218,15 +218,22 @@ const ritmo = () => {
   if (dt > 0 && dt < 200 && Math.abs(y - yAntes) / dt > 1.1) corre();
   yAntes = y; tAntes = t;
 };
-/* no toque, cada arrasto avança no máximo uma etapa do desenho: história, depois números.
-   A rolagem em si é sempre livre: nada segura nem puxa a página de volta. */
-const dedo = matchMedia('(pointer:coarse) and (max-width:860px)').matches, LIVRE = 9;
-let teto = LIVRE, real = -1, etapa = -1, base = -1, aberta = false, abre2 = 0, movendo = false;
+/* no toque: o primeiro arrasto chega na história, o segundo mostra os números, o terceiro segue para baixo.
+   A página nunca é puxada nem segurada. O que muda é o comprimento da dobra, abaixo da tela, a cada toque:
+   na história sobra espaço para os números aparecerem; nos números quase não sobra, e a pessoa já sai. */
+let largo = innerWidth;
+const dedo = matchMedia('(pointer:coarse) and (max-width:860px)').matches, cena = $('.cena');
+let etapa = -1, base = 0, yToque = 0, aberta = false, abre2 = 0;
+const sobra = r => r.bottom - 52 - cena.offsetHeight;   // quanto ainda se rola com a cena parada na tela
 if (dedo) {
-  addEventListener('touchstart', () => { movendo = false; }, { passive: true });
-  addEventListener('touchmove', () => { if (!movendo) { movendo = true; base = etapa; if (real > etapa) corre(); teto = real === 3 ? LIVRE : Math.max(1, etapa + 1); agenda(); } }, { passive: true });
-  addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) teto = LIVRE; }, true);
-  addEventListener('hashchange', () => { teto = LIVRE; });
+  addEventListener('touchstart', () => {
+    const r = luz.getBoundingClientRect(), resto = sobra(r); base = 0; yToque = scrollY;
+    if (!r.height || r.top > 90 || resto < -4) return;
+    base = etapa;
+    const quer = innerHeight * (etapa === 1 ? 2.4 : .04);
+    if (etapa === 1 ? resto < quer : resto > quer) luz.style.height = r.height + quer - resto + 'px';
+  }, { passive: true });
+  addEventListener('resize', () => { if (innerWidth !== largo) luz.style.height = ''; });
 }
 const rola = () => {
   const vh = innerHeight; ritmo();
@@ -235,8 +242,14 @@ const rola = () => {
   const p = lim((52 - r.top) / (r.height - vh + 52));
   let passo = r.top > vh * .62 ? -1 : r.top > vh * .12 ? 0 : p < .36 ? 1 : p < .7 ? 2 : 3;
   if (dedo) {
-    real = passo < 1 ? passo : r.bottom < vh * .8 ? 3 : p < (base >= 2 ? .78 : .2) ? 1 : 2;
-    passo = etapa = Math.min(real, teto);
+    const andou = scrollY - yToque;
+    if (passo < 1) { etapa = passo; base = 0; if (r.top > vh) luz.style.height = ''; }
+    else if (sobra(r) < -vh * .5) etapa = 2;            // já passou da dobra: na volta, os números vêm primeiro
+    else if (etapa < 1) etapa = 1;
+    else if (!base && etapa === 1 && sobra(r) < vh * .8) etapa = 2;   // arrasto muito forte: os números ainda aparecem antes do fim
+    else if (base === 1) etapa = andou > 40 ? 2 : 1;
+    else if (base === 2) etapa = andou < -40 ? 1 : 2;
+    passo = etapa;
     if (passo < 2) { clearTimeout(abre2); abre2 = 0; aberta = false; }
     else if (!abre2) abre2 = setTimeout(() => { aberta = true; rola(); }, 2600);
     passo = passo >= 2 ? (aberta ? 3 : 2) : passo;
@@ -252,7 +265,7 @@ const cabe = () => {
   if (innerWidth > 860 || !lados.clientHeight) return;
   for (let f = parseFloat(getComputedStyle(hist.querySelector('p:last-child')).fontSize); hist.scrollHeight > lados.clientHeight - 24 && f > 11.5;) { f -= .25; hist.style.setProperty('--fh', f + 'px'); }
 };
-let largo = innerWidth; addEventListener('resize', () => { if (innerWidth !== largo) { largo = innerWidth; cabe(); } });
+addEventListener('resize', () => { if (innerWidth !== largo) { largo = innerWidth; cabe(); } });
 addEventListener('load', cabe); document.fonts?.ready.then(cabe);
 let pede = 0; const agenda = () => { pede ||= requestAnimationFrame(() => { pede = 0; rola(); }); };
 addEventListener('scroll', agenda, { passive: true }); addEventListener('resize', agenda); addEventListener('load', agenda); rola();
