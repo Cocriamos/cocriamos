@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Cocriamos</title>
-<meta name="claude:search" content="Site da Cocriamos, com dois serviços: criação de conteúdo e cobertura de eventos em tempo real. Cada texto vira uma cena: um palco escuro que acende ao rolar a página, um áudio que vira roteiro e vídeo, uma nota que entra no bolso, um visor de câmera. Tem cases e contato pelo WhatsApp. Portfólio, landing page.">
-<meta name="description" content="Criação de conteúdo para redes sociais e cobertura de eventos em tempo real. Roteiro, gravação e edição feitos junto com você.">
+<meta name="claude:search" content="Site da Cocriamos, com três serviços: criação de conteúdo, cobertura de eventos em tempo real e criação de anúncios. Cada texto vira uma cena: um palco escuro que acende ao rolar a página, um áudio que vira roteiro e vídeo, uma nota que entra no bolso, um visor de câmera. Tem cases e contato pelo WhatsApp. Portfólio, landing page.">
+<meta name="description" content="Criação de conteúdo para redes sociais, cobertura de eventos em tempo real e criação de anúncios. Roteiro, gravação e edição feitos junto com você.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Cocriamos: criação de conteúdo e cobertura de eventos">
 <meta property="og:description" content="Roteiro, gravação e edição feitos junto com você.">
@@ -12,13 +12,13 @@
 <meta property="og:url" content="https://cocriamos.com.br/">
 <meta property="og:image" content="https://cocriamos.com.br/compartilhar.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=16">
+<link rel="stylesheet" href="estilo.css?v=17">
 </head>
 <body data-v="inicio">
 <header class="nav">
   <a class="marca" href="#inicio"><svg viewBox="0 0 30 18" aria-hidden="true"><circle cx="10" cy="9" r="7"/><circle cx="20" cy="9" r="7"/></svg>Cocriamos</a>
   <nav aria-label="Principal">
-    <a href="#conteudo">Conteúdo</a><a href="#realtime">Real time</a><a href="#quem">Quem faz</a>
+    <a href="#conteudo">Conteúdo</a><a href="#realtime">Real time</a><a href="#anuncios">Anúncios</a><a href="#quem">Quem faz</a>
   </nav>
   <a class="btn mini" href="#contato">Contato</a>
 </header>
@@ -37,6 +37,11 @@
       <div><h2>Real time</h2><p>Cobertura de festas, formaturas e eventos.</p>
       <p class="acoes"><a class="btn ouro" href="#realtime" aria-label="Saiba mais sobre real time">Saiba mais</a><a class="seta" href="#contato" data-servico="realtime">Entrar em contato</a></p></div>
       <div class="rt-fita leque" aria-hidden="true"><img src="stories/realtime-fita.webp" alt=""><video class="vs-previa" data-src="stories/realtime-fita.mp4" data-cedo muted loop playsinline preload="none"></video></div>
+    </article>
+    <article class="servico branco"><span class="sv-num" aria-hidden="true">3</span>
+      <div><h2>Criação de anúncios</h2><p>Roteirização, gravação, edição e manipulação com&nbsp;IA.</p>
+      <p class="acoes"><a class="btn" href="#anuncios" aria-label="Saiba mais sobre criação de anúncios">Saiba mais</a><a class="seta" href="#contato" data-servico="anuncios">Entrar em contato</a></p></div>
+      <div class="rt-fita leque" aria-hidden="true"><img src="stories/anuncios-fita.webp" alt=""><video class="vs-previa" data-src="stories/anuncios-fita.mp4" data-cedo muted loop playsinline preload="none"></video></div>
     </article>
   </div>
 </section>
@@ -105,6 +110,27 @@
   <div class="dentro numeros"><article class="n1" data-cena><div><b class="num">+50</b><p>coberturas real time realizadas. Falta a sua.</p><a class="btn" href="#contato" data-servico="realtime">Pedir cobertura</a></div><div class="quadros" role="img" aria-label="50 vídeos de cobertura"></div></article></div>
 </section>
 
+<section class="faixa abre" id="anuncios" data-em="anuncios">
+  <a class="volta" href="#inicio">Início</a>
+  <div class="cab"><h2>Multiplique os seus anúncios, sem depender da boa vontade dos outros.</h2></div>
+  <div class="dentro virar passos" data-cena>
+    <article><h3>Você manda o que precisa vender</h3><div class="mesa zapp"><div class="audio foto-zap"><img src="anuncio-produto.webp" alt="Foto de um vestido de poá"></div><div class="audio curto">Preciso vender este vestido.</div></div></article>
+    <article><h3>A gente roteiriza e até grava o anúncio</h3><div class="mesa papel"><p><mark>pov: você encontrou o vestido estampado perfeito</mark></p><p>Mostrar o caimento e as combinações</p><p>Fechar com “clique em saiba mais”</p><span class="gravando">REC</span></div></article>
+    <article><h3>Entregamos ele pronto para o seu gestor de tráfego</h3><div class="mesa tela"><div class="cel"><img src="anuncio-pronto.webp" alt="O anúncio pronto: mulher com o vestido de poá e o botão Clique em saiba mais"><span><b>Pronto</b> para anunciar</span></div></div></article>
+  </div>
+</section>
+<section class="faixa cinza" data-em="anuncios">
+  <div class="cab"><h2>Escolha o formato.</h2><p>Toque em um anúncio para assistir com som.</p></div>
+  <div class="dentro formatos" id="formatos"></div>
+</section>
+<section class="faixa ouro" data-em="anuncios" data-cena>
+  <div class="dentro metade">
+    <div><h2>Se o anúncio não fizer nenhuma venda, devolvemos 50% do valor.</h2><p>Simples assim.</p>
+    <a class="btn" href="#contato" data-servico="anuncios">Pedir anúncio</a></div>
+    <div class="rasga" role="img" aria-label="Uma nota dividida ao meio: 50% volta para você"><div class="nt esq"><b>50%</b></div><div class="nt dir"><b>50%</b><span>volta para você</span></div></div>
+  </div>
+</section>
+
 <section class="luz" id="quem" data-em="inicio">
   <i class="parada p-historia" aria-hidden="true"></i><i class="parada p-numeros" aria-hidden="true"></i>
   <div class="cena">
@@ -134,10 +160,14 @@
     <div class="campos">
       <fieldset class="troca"><legend>Qual serviço?</legend>
         <label><input type="radio" name="servico" id="s-conteudo" value="conteudo" checked><span>Criação de conteúdo</span></label>
-        <label><input type="radio" name="servico" id="s-realtime" value="realtime"><span>Real time</span></label></fieldset>
+        <label><input type="radio" name="servico" id="s-realtime" value="realtime"><span>Real time</span></label>
+        <label><input type="radio" name="servico" id="s-anuncios" value="anuncios"><span>Criação de anúncios</span></label></fieldset>
       <label class="cp">Seu nome<input id="nome" autocomplete="name" required></label>
       <div class="grupo" data-g="conteudo">
         <label class="cp inteiro">Perfil nas redes<input id="perfil" placeholder="@seuperfil" autocapitalize="none"></label>
+      </div>
+      <div class="grupo" data-g="anuncios" hidden>
+        <label class="cp inteiro">Site ou perfil da marca<input id="marca" autocapitalize="none"></label>
       </div>
       <div class="grupo" data-g="realtime" hidden>
         <label class="cp">Tipo de evento<select id="tipo"></select></label>
@@ -156,7 +186,7 @@
 </section>
 </main>
 
-<footer><p><b>Cocriamos</b> Criação de conteúdo e cobertura de eventos.</p><nav aria-label="Rodapé"><a href="#conteudo">Conteúdo</a><a href="#realtime">Real time</a><a href="#contato">Contato</a></nav><p>© 2026 Cocriamos</p></footer>
+<footer><p><b>Cocriamos</b> Criação de conteúdo, cobertura de eventos e anúncios.</p><nav aria-label="Rodapé"><a href="#conteudo">Conteúdo</a><a href="#realtime">Real time</a><a href="#anuncios">Anúncios</a><a href="#contato">Contato</a></nav><p>© 2026 Cocriamos</p></footer>
 <dialog id="vs" aria-label="Stories da cobertura">
   <div class="vs-tela">
     <video class="vs-video" playsinline></video><img class="vs-foto" alt="Story da cobertura" hidden>
@@ -170,7 +200,7 @@
   <button type="button" class="vs-lado vs-ant" aria-label="Story anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
   <button type="button" class="vs-lado vs-prox" aria-label="Próximo story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 </dialog>
-<script src="conteudo.js?v=10"></script>
-<script src="site.js?v=13"></script>
+<script src="conteudo.js?v=11"></script>
+<script src="site.js?v=14"></script>
 </body>
 </html>

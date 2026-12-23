@@ -424,3 +424,42 @@ mark{color:inherit;background:linear-gradient(#ffe48f,#ffe48f) no-repeat 0 60%/c
 }
 @media(max-width:359px){.nav .marca{font-size:0;gap:0}.nav nav a{font-size:14px;padding-inline:10px}}
 @media(hover:none){.nav nav a:hover{color:var(--ink)}}
+
+/* ---------- criação de anúncios ---------- */
+body[data-v=anuncios] [data-em]:not([data-em=anuncios]){display:none!important}
+/* bloco 3 da página inicial: fundo branco; no computador ocupa a linha inteira */
+.servico.branco{display:flex;flex-direction:column;background:#fff}
+.duo .servico.branco{box-shadow:0 0 0 1px rgba(0,0,0,.09),0 2px 10px rgba(0,0,0,.14),0 10px 36px rgba(0,0,0,.28)}
+.servico.branco>div:not(.leque){position:static;padding-bottom:0}
+.servico.branco .rt-fita{background:#fff}
+@media(min-width:681px){.servico.branco{grid-column:1/-1}.servico.branco .rt-fita{aspect-ratio:1500/512;margin-bottom:34px}}
+/* passos: aqui não há texto embaixo de cada desenho */
+.virar.passos h3{text-wrap:balance}
+.foto-zap{padding:8px;margin-right:auto;width:min(190px,72%)}.foto-zap img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:12px}
+.gravando{position:absolute;right:38px;bottom:30px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}.gravando::before{content:"";width:11px;height:11px;border-radius:50%;background:#ff3b30}
+@media(min-width:861px){.virar.passos{counter-reset:etapa}.virar.passos article{counter-increment:etapa;grid-template-rows:subgrid;grid-row:span 2}.virar.passos h3::before{content:counter(etapa);display:grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:50%;background:var(--ouro);font-size:17px;letter-spacing:0}}
+@media(max-width:860px){.virar.passos{grid-template-rows:auto auto}.virar.passos article{grid-row:span 2}.virar .foto-zap{padding:5px;width:80%}.virar .foto-zap img{border-radius:8px}.gravando{right:auto;left:50%;translate:-50% 0;bottom:12px;padding:5px 10px;font-size:clamp(10px,2.700vw,14px);gap:6px}.gravando::before{width:8px;height:8px}}
+/* formatos */
+.formatos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.formatos article{position:relative}.formatos h3{font-size:clamp(17px,1.900vw,23px);margin-top:14px;text-align:center}
+.fm{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.12)}
+.fm>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fm>video{opacity:0}.fm>.vs-viva{opacity:1}
+.fm svg{position:absolute;right:12px;bottom:12px;width:44px;height:44px;padding:13px 11px 13px 13px;border-radius:50%;background:var(--ouro);fill:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+@media(max-width:860px){.formatos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.fm{border-radius:18px}}
+/* garantia: a nota se parte e metade volta */
+.metade{--p:1;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.metade p{font-size:clamp(22px,2.200vw,28px);font-weight:600;margin:18px 0 26px}
+.rasga{display:flex;justify-content:center;width:min(440px,100%);margin-inline:auto;padding-block:26px;filter:drop-shadow(0 12px 20px rgba(80,50,0,.28))}
+.nt{--q:clamp(0,(var(--p) - .45)*2,1);flex:1;height:clamp(170px,17vw,220px);display:grid;align-content:center;justify-items:center;background:#cfe8c6;color:#1f5a34}
+.nt b{font-size:clamp(48px,5.400vw,68px);letter-spacing:-.05em;line-height:1}.nt span{font-size:15px;font-weight:600;margin-top:8px}
+.nt.esq{border-radius:12px 0 0 12px;clip-path:polygon(0 0,100% 0,94% 12%,100% 25%,94% 38%,100% 50%,94% 62%,100% 75%,94% 88%,100% 100%,0 100%);rotate:calc(var(--q)*-3deg);translate:calc(var(--q)*-8px) 0}
+.nt.dir{border-radius:0 12px 12px 0;background:#fff;color:var(--ink);margin-left:-3%;clip-path:polygon(6% 0,100% 0,100% 100%,6% 100%,0 88%,6% 75%,0 62%,6% 50%,0 38%,6% 25%,0 12%);rotate:calc(var(--q)*5deg);translate:calc(var(--q)*10px) calc(var(--q)*-14px)}
+@media(max-width:860px){.metade{grid-template-columns:minmax(0,1fr);text-align:center}}
+/* contato: três serviços */
+.troca{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.troca{gap:8px}.troca span{font-size:14.500px;padding:8px 4px;line-height:1.25}}
+/* topo no celular: com três links, fica só o símbolo da marca */
+@media(max-width:500px){.nav .marca{font-size:0;gap:0}.marca svg{width:30px}.nav nav a{font-size:14px;padding-inline:9px}}
+@media(max-width:374px){.nav{padding-inline:12px;gap:2px}.nav nav a{font-size:13px;padding-inline:6px}.nav .mini{padding-inline:11px}}
+@media(max-width:860px){.rasga{width:min(400px,88%)}}
+@media(max-width:374px){.servico p{font-size:17px}}

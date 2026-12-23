@@ -51,4 +51,12 @@ window.SITE = {
         'eventos-19.mp4', 'eventos-20.mp4', 'eventos-21.mp4', 'eventos-22.mp4',
       ] },
   ],
+
+  /* anuncios: os formatos da seção Criação de anúncios. Os arquivos ficam na pasta "stories". */
+  anuncios: [
+    { nome: 'Anúncios em motion',  capa: 'stories/anuncio-motion-capa.webp',   previa: 'stories/anuncio-motion-previa.mp4',   stories: ['anuncio-motion.mp4'] },
+    { nome: 'Anúncios UGC',        capa: 'stories/anuncio-ugc-capa.webp',      previa: 'stories/anuncio-ugc-previa.mp4',      stories: ['anuncio-ugc.mp4'] },
+    { nome: 'Anúncios estáticos',  capa: 'stories/anuncio-estatico-capa.webp', previa: 'stories/anuncio-estatico-previa.mp4', stories: ['anuncio-estatico.mp4'] },
+    { nome: 'Anúncios em vídeo',   capa: 'stories/anuncio-video-capa.webp',    previa: 'stories/anuncio-video-previa.mp4',    stories: ['anuncio-video.mp4'] },
+  ],
 };

@@ -54,6 +54,9 @@ $('#coberturas').innerHTML = S.coberturas.map((c, i) => {
 }).join('');
 $$('.st').forEach(s => ['pointerenter', 'click'].forEach(ev => s.addEventListener(ev, () => $$('.st').forEach(o => o.classList.toggle('on', o === s)))));
 
+/* ---------- anúncios: um cartão por formato ---------- */
+$('#formatos').innerHTML = S.anuncios.map((c, i) => `<article><div class="fm"><img src="${esc(c.capa)}" alt="" loading="lazy"><video class="vs-previa" data-src="${esc(c.previa)}" muted loop playsinline preload="none" aria-hidden="true"></video><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3l11 7-11 7z"/></svg></div><h3><button type="button" class="vs-abre" data-lista="anuncios" data-i="${i}" aria-label="Assistir: ${esc(c.nome)}">${esc(c.nome)}</button></h3></article>`).join('');
+
 /* mostra o vídeo só quando a primeira imagem dele já está pronta; até lá fica a capa por baixo, sem piscar */
 const aoPintar = (v, f) => { v.requestVideoFrameCallback ? v.requestVideoFrameCallback(f) : v.addEventListener('timeupdate', f, { once: true }); };
 
@@ -105,7 +108,7 @@ const aoPintar = (v, f) => { v.requestVideoFrameCallback ? v.requestVideoFrameCa
     quadro = requestAnimationFrame(gira);
   };
   const abre = b => {
-    const c = S.coberturas[b.dataset.i]; dono = b; lista = c.stories; mudo = false;
+    const c = S[b.dataset.lista || 'coberturas'][b.dataset.i]; dono = b; lista = c.stories; mudo = false;
     $('.vs-nome').textContent = c.nome; barras.innerHTML = '<i></i>'.repeat(lista.length);
     $$('.vs-previa').forEach(v => v.pause());
     cx.showModal(); document.documentElement.classList.add('vs-trava');
@@ -154,14 +157,15 @@ const aoPintar = (v, f) => { v.requestVideoFrameCallback ? v.requestVideoFrameCa
 $('#tipo').innerHTML = [...S.coberturas.map(c => c.nome), 'Outro'].map(n => `<option>${esc(n)}</option>`).join('');
 
 /* ---------- contato ---------- */
-const ids = ['nome', 'perfil', 'tipo', 'data', 'cidade', 'msg'], v = i => $('#' + i).value.trim();
+const ids = ['nome', 'perfil', 'tipo', 'data', 'cidade', 'msg', 'marca'], v = i => $('#' + i).value.trim();
 const servico = () => $('[name=servico]:checked').value;
 const aviso = $('#aviso'), padrao = aviso.textContent;
 const fala = (txt, erro) => { aviso.textContent = txt; aviso.classList.toggle('erro', !!erro); };
 const texto = () => {
-  const l = [`Oi! ${v('nome') ? `Aqui é ${v('nome')}. ` : ''}` + (servico() === 'conteudo' ? 'Quero falar sobre criação de conteúdo.' : 'Quero uma cobertura real time.')];
+  const l = [`Oi! ${v('nome') ? `Aqui é ${v('nome')}. ` : ''}` + { conteudo: 'Quero falar sobre criação de conteúdo.', realtime: 'Quero uma cobertura real time.', anuncios: 'Quero falar sobre criação de anúncios.' }[servico()]];
   const add = (r, x) => x && l.push(`${r}: ${x}`);
   if (servico() === 'conteudo') { add('Perfil', v('perfil')); }
+  else if (servico() === 'anuncios') { add('Marca', v('marca')); }
   else { add('Evento', v('tipo')); add('Data', v('data').split('-').reverse().join('/')); add('Cidade', v('cidade')); }
   if (v('msg')) l.push('', v('msg'));
   return l.join('\n');
@@ -169,13 +173,13 @@ const texto = () => {
 const atualiza = () => {
   const s = servico();
   $$('[data-g]').forEach(g => g.hidden = g.dataset.g !== s);
-  $('#rot').textContent = s === 'conteudo' ? 'O que você quer comunicar?' : 'Conte sobre o evento';
+  $('#rot').textContent = { conteudo: 'O que você quer comunicar?', realtime: 'Conte sobre o evento', anuncios: 'O que você precisa vender?' }[s];
   $('#balao').textContent = texto();
   if (S.whatsapp) { $('#enviar').href = `https://wa.me/${S.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(texto())}`; $('#enviar').target = '_blank'; $('#enviar').rel = 'noopener'; }
   try { sessionStorage.rascunho = JSON.stringify({ s, c: ids.map(i => $('#' + i).value) }); } catch {}
 };
 const escolhe = s => { $('#s-' + s).checked = true; };
-try { const r = JSON.parse(sessionStorage.rascunho); escolhe(r.s); ids.forEach((id, i) => $('#' + id).value = r.c[i]); } catch {}
+try { const r = JSON.parse(sessionStorage.rascunho); escolhe(r.s); ids.forEach((id, i) => $('#' + id).value = r.c[i] || ''); } catch {}
 $('#form').addEventListener('input', () => { if (v('nome')) $('#nome').removeAttribute('aria-invalid'); fala(padrao); atualiza(); });
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#enviar').click(); });
 $$('[data-servico]').forEach(a => a.addEventListener('click', () => { escolhe(a.dataset.servico); fala(padrao); atualiza(); }));
@@ -263,9 +267,9 @@ const hora = () => { $('#agora').textContent = new Date().toLocaleTimeString('pt
   new IntersectionObserver(([e]) => { const antes = vivo; vivo = e.isIntersecting && !calmo; if (vivo && !antes) requestAnimationFrame(pinta); }).observe(tela);
 }
 
-/* ---------- telas: início, criação de conteúdo e real time ---------- */
-const DONO = { inicio: 'inicio', quem: 'inicio', conteudo: 'conteudo', planos: 'conteudo', realtime: 'realtime' };
-const TIT = { inicio: 'Cocriamos', conteudo: 'Criação de conteúdo | Cocriamos', realtime: 'Real time | Cocriamos' };
+/* ---------- telas: início, criação de conteúdo, real time e anúncios ---------- */
+const DONO = { inicio: 'inicio', quem: 'inicio', conteudo: 'conteudo', planos: 'conteudo', realtime: 'realtime', anuncios: 'anuncios' };
+const TIT = { inicio: 'Cocriamos', conteudo: 'Criação de conteúdo | Cocriamos', realtime: 'Real time | Cocriamos', anuncios: 'Criação de anúncios | Cocriamos' };
 const abre = () => {
   const h = location.hash.slice(1), tela = DONO[h] || (h === 'contato' ? document.body.dataset.v : 'inicio');
   document.body.dataset.v = tela; document.title = TIT[tela];
