@@ -19,26 +19,31 @@ window.SITE = {
     { nome: 'Penoni',        capa: 'penoni.jpg',       numero: '4.374',    medida: 'curtidas',      fizemos: 'Roteiro e direcionamentos',         valor: null, foco: '50% 0%', link: '' },
   ],
 
-  /* desenho: ilustração usada enquanto não houver capa (porca, formatura ou palco)
+  /* texto: frase embaixo do nome (vazio = sem frase)
+     desenho: ilustração usada enquanto não houver capa (porca, formatura ou palco)
      previa: vídeo curto e sem som que roda no cartão (opcional)
      stories: arquivos da pasta "stories", na ordem em que passam. Para tirar um, apague o nome dele. */
   coberturas: [
-    { nome: 'Festa de 15 anos',  texto: 'Do backstage à volta para casa.', capa: 'stories/festa-de-15-capa.webp', previa: 'stories/festa-de-15-previa.mp4', desenho: '', link: '',
+    { nome: 'Festa de 15 anos',  texto: '', capa: 'stories/festa-de-15-capa.webp', previa: 'stories/festa-de-15-previa.mp4', desenho: '', link: '',
       stories: [
         'festa-de-15-1.mp4', 'festa-de-15-2.mp4', 'festa-de-15-3.mp4', 'festa-de-15-4.mp4', 'festa-de-15-5.mp4',
         'festa-de-15-6.mp4', 'festa-de-15-7.mp4', 'festa-de-15-8.mp4', 'festa-de-15-9.mp4', 'festa-de-15-10.mp4', 'festa-de-15-11.mp4',
         'festa-de-15-12.mp4', 'festa-de-15-13.mp4', 'festa-de-15-14.mp4', 'festa-de-15-15.mp4', 'festa-de-15-16.mp4',
         'festa-de-15-17.mp4',
       ] },
-    { nome: 'Funeral da porca',  texto: 'Do look ao palco, com o Dubflow.', capa: 'stories/funeral-da-porca-capa.webp', previa: 'stories/funeral-da-porca-previa.mp4', desenho: 'porca', link: '',
+    { nome: 'Funeral da porca',  texto: '', capa: 'stories/funeral-da-porca-capa.webp', previa: 'stories/funeral-da-porca-previa.mp4', desenho: 'porca', link: '',
       stories: [
         'funeral-da-porca-1.mp4', 'funeral-da-porca-2.mp4', 'funeral-da-porca-3.jpg', 'funeral-da-porca-4.mp4', 'funeral-da-porca-5.mp4',
         'funeral-da-porca-6.mp4', 'funeral-da-porca-7.mp4', 'funeral-da-porca-8.mp4', 'funeral-da-porca-9.mp4', 'funeral-da-porca-10.mp4',
         'funeral-da-porca-11.mp4', 'funeral-da-porca-12.mp4', 'funeral-da-porca-13.mp4', 'funeral-da-porca-14.mp4', 'funeral-da-porca-15.mp4',
         'funeral-da-porca-16.mp4', 'funeral-da-porca-17.mp4', 'funeral-da-porca-18.mp4',
       ] },
-    { nome: 'Formaturas',        texto: '', capa: '', desenho: 'formatura', link: '', stories: [] },
-    { nome: 'Eventos',           texto: 'Party Hard, da abertura às 8h da manhã.', capa: 'stories/eventos-capa.webp', previa: 'stories/eventos-previa.mp4', desenho: 'palco', link: '',
+    { nome: 'Formaturas',        texto: '', capa: 'stories/formaturas-capa.webp', previa: 'stories/formaturas-previa.mp4', desenho: 'formatura', link: '',
+      stories: [
+        'formaturas-1.mp4', 'formaturas-2.mp4', 'formaturas-3.mp4', 'formaturas-4.mp4', 'formaturas-5.mp4',
+        'formaturas-6.mp4', 'formaturas-7.mp4', 'formaturas-8.mp4', 'formaturas-9.mp4',
+      ] },
+    { nome: 'Eventos',           texto: '', capa: 'stories/eventos-capa.webp', previa: 'stories/eventos-previa.mp4', desenho: 'palco', link: '',
       stories: [
         'eventos-1.mp4', 'eventos-2.mp4', 'eventos-3.mp4', 'eventos-4.mp4', 'eventos-5.mp4', 'eventos-6.mp4',
         'eventos-7.mp4', 'eventos-8.mp4', 'eventos-9.mp4', 'eventos-10.mp4', 'eventos-11.mp4', 'eventos-12.mp4',
