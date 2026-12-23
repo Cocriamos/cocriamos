@@ -466,3 +466,11 @@ body[data-v=anuncios] [data-em]:not([data-em=anuncios]){display:none!important}
 .formatos{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.formatos h3{font-size:18px;line-height:1.2}
 @media(max-width:1000px){.formatos{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 16px}}
 @media(max-width:600px){.formatos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.formatos h3{font-size:17px}}
+/* história: lema e versículo antes da apresentação */
+.historia blockquote{margin:.8em 0 1.3em;padding-left:1em;border-left:3px solid var(--ouro)}
+.historia blockquote p{font-style:italic;color:#ffe9bd}.historia cite{font-style:normal;font-weight:600;white-space:nowrap;color:var(--ouro)}.historia cite::before{content:"- "}
+.historia .lema{font-size:clamp(20px,1.900vw,26px);font-weight:650;line-height:1.25;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+@media(max-width:860px){.viva .historia p{font-size:var(--fh,clamp(15px,4.100vw,20px));line-height:1.42}.viva .historia .lema{font-size:calc(var(--fh,clamp(15px,4.100vw,20px))*1.180);line-height:1.22}.historia blockquote{margin:.6em 0 .8em;padding-left:.8em}.viva .historia p+p{margin-top:.6em}.luz{--lamp:clamp(104px,17svh,190px)}}
+.nq{white-space:nowrap}
+@media(min-width:861px){.luz{--lamp:clamp(110px,22vh,260px)}.luz h2{font-size:clamp(46px,min(8.600vw,12.500vh),120px)}.cena{padding-bottom:clamp(20px,4.500vh,64px)}
+  .historia p{font-size:clamp(12.500px,min(1.350vw,2.100vh),18px);line-height:1.48}.historia .lema{font-size:clamp(17px,min(1.900vw,2.900vh),26px)}.historia p+p{margin-top:.7em}.historia blockquote{margin:.7em 0 1em}}

@@ -237,6 +237,14 @@ const rola = () => {
   luz.classList.toggle('luz-esq', passo >= 1); luz.classList.toggle('luz-dir', passo >= 2);
   mira(innerWidth <= 860 ? [0, 0, 17, -17, 0][passo + 1] : [0, 0, 27, -27, 0][passo + 1]);
 };
+/* no celular a cena ocupa uma tela só: o texto diminui o necessário para caber inteiro nela */
+const cabe = () => {
+  const hist = $('.historia'), lados = $('.lados'); hist.style.removeProperty('--fh');
+  if (innerWidth > 860 || !lados.clientHeight) return;
+  for (let f = parseFloat(getComputedStyle(hist.querySelector('p:last-child')).fontSize); hist.scrollHeight > lados.clientHeight - 24 && f > 11.5;) { f -= .25; hist.style.setProperty('--fh', f + 'px'); }
+};
+let largo = innerWidth; addEventListener('resize', () => { if (innerWidth !== largo) { largo = innerWidth; cabe(); } });
+addEventListener('load', cabe); document.fonts?.ready.then(cabe);
 let pede = 0; const agenda = () => { pede ||= requestAnimationFrame(() => { pede = 0; rola(); }); };
 addEventListener('scroll', agenda, { passive: true }); addEventListener('resize', agenda); addEventListener('load', agenda); rola();
 const hora = () => { $('#agora').textContent = new Date().toLocaleTimeString('pt-BR'); }; hora(); setInterval(hora, 1000);
@@ -277,7 +285,7 @@ const abre = () => {
   if (h === tela && tela !== 'inicio') { escolhe(tela); fala(padrao); atualiza(); }
   if (['quem', 'contato'].includes(h)) $('#' + h).scrollIntoView();
   else scrollTo({ top: 0, behavior: 'instant' });
-  pontas(); rola();
+  pontas(); cabe(); rola();
 };
 addEventListener('hashchange', abre); if (location.hash) abre();
 }
