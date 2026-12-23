@@ -193,14 +193,20 @@ atualiza();
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, luz = $('.luz');
 const lim = x => Math.min(1, Math.max(0, x));
 luz.classList.add('viva');
-/* com "reduzir movimento" a lâmpada não balança: apaga, muda de lado e acende de novo */
-let alvo = 0, troca = 0;
-const mira = a => {
-  if (a === alvo) return; alvo = a;
-  const vira = () => { luz.style.setProperty('--ang', a + 'deg'); luz.classList.remove('luz-vira'); };
-  clearTimeout(troca);
-  if (calmo) { luz.classList.add('luz-vira'); troca = setTimeout(vira, correndo ? 90 : 320); } else vira();
+/* a lâmpada é um pêndulo de verdade: a cada troca de lado ela vai, passa um pouco do ponto e volta até parar.
+   Roda em todos os celulares, também com "reduzir movimento", e nunca mexe na rolagem. */
+const foco = $('.foco'), PUXA = 11, FREIO = 2.1;   // força que leva ao lugar e atrito que faz parar
+let alvo = 0, ang = 0, giro = 0, tPend = 0, balanca = 0;
+const pendulo = t => {
+  let dt = Math.min(.05, (t - tPend) / 1000 || .016); tPend = t;
+  for (; dt > 0; dt -= .008) { const d = Math.min(dt, .008); giro += (-PUXA * (ang - alvo) - FREIO * giro) * d; ang += giro * d; }
+  const parou = Math.abs(ang - alvo) < .05 && Math.abs(giro) < .05;
+  if (parou) { ang = alvo; giro = 0; }
+  foco.style.rotate = ang.toFixed(2) + 'deg';
+  balanca = parou ? 0 : requestAnimationFrame(pendulo);
 };
+const solta = () => { if (!balanca) { tPend = performance.now(); balanca = requestAnimationFrame(pendulo); } };
+const mira = a => { if (a !== alvo) { alvo = a; solta(); } };
 /* quem passa depressa vê a cena correr junto: com a página rápida, as trocas quase não demoram */
 let yAntes = scrollY, tAntes = 0, correndo = false, calma = 0;
 const corre = () => {
@@ -235,6 +241,7 @@ const rola = () => {
     else if (!abre2) abre2 = setTimeout(() => { aberta = true; rola(); }, 2600);
     passo = passo >= 2 ? (aberta ? 3 : 2) : passo;
   }
+  if (passo >= 0 && !luz.classList.contains('acesa')) { giro += 48; solta(); }   // ao acender, um empurrãozinho
   luz.classList.toggle('acesa', passo >= 0); luz.classList.toggle('toda', passo === 3);
   luz.classList.toggle('luz-esq', passo >= 1); luz.classList.toggle('luz-dir', passo >= 2);
   mira(innerWidth <= 860 ? [0, 0, 17, -17, 0][passo + 1] : [0, 0, 27, -27, 0][passo + 1]);
@@ -253,20 +260,20 @@ const hora = () => { $('#agora').textContent = new Date().toLocaleTimeString('pt
 
 /* poeira que só aparece dentro do feixe */
 {
-  const tela = $('.po'), g = tela.getContext('2d'), foco = $('.foco');
+  const tela = $('.po'), g = tela.getContext('2d');
   const grao = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, f: Math.random() * 6.3 }));
-  let vivo = false, brilho = 0, ang = 0;
+  let vivo = false, brilho = 0;
   const pinta = t => {
     const W = tela.clientWidth, H = tela.clientHeight;
     if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
     g.clearRect(0, 0, W, H);
     const acesa = luz.classList.contains('acesa');
     brilho += ((acesa ? 1 : 0) - brilho) * .05;
-    ang += ((parseFloat(luz.style.getPropertyValue('--ang')) || 0) * Math.PI / 180 - ang) * .06;
+    const rad = ang * Math.PI / 180;
     const alto = foco.offsetHeight, abre = luz.classList.contains('toda') ? .62 : .33;
     for (const p of grao) {
       const x = ((p.x + Math.sin(t / 9000 + p.f) * .03 + t * 4e-6 * p.z) % 1) * W, y = ((p.y + 1 + Math.sin(t / 7000 + p.f * 2) * .03 - t * 5e-6 * p.z) % 1 + 1) % 1 * H;
-      const dx = x - W / 2, dy = y - alto * .2, u = dx * Math.cos(ang) + dy * Math.sin(ang), v = dy * Math.cos(ang) - dx * Math.sin(ang);
+      const dx = x - W / 2, dy = y - alto * .2, u = dx * Math.cos(rad) + dy * Math.sin(rad), v = dy * Math.cos(rad) - dx * Math.sin(rad);
       if (v < alto * .8) continue;
       const dentro = 1 - Math.abs(u) / (v * abre); if (dentro <= 0) continue;
       g.globalAlpha = Math.min(1, dentro * 2.5) * brilho * p.z * (.35 + .3 * Math.sin(t / 1300 + p.f)) * Math.max(.25, 1 - v / H);
