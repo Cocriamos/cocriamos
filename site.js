@@ -224,16 +224,22 @@ const ritmo = () => {
    na história sobra espaço para os números aparecerem; nos números quase não sobra, e a pessoa já sai. */
 let largo = innerWidth;
 const dedo = matchMedia('(pointer:coarse) and (max-width:860px)').matches, cena = $('.cena');
-let etapa = -1, base = 0, yToque = 0, aberta = false, abre2 = 0;
+let etapa = -1, base = 0, yDedo = 0, andou = 0, tocando = false, quieto = 0, aberta = false, abre2 = 0;
 const sobra = r => r.bottom - 52 - cena.offsetHeight;   // quanto ainda se rola com a cena parada na tela
+const ajusta = () => {
+  const r = luz.getBoundingClientRect(), resto = sobra(r);
+  if (!r.height || etapa < 1 || r.top > innerHeight * .13 || resto < -4) return false;
+  const quer = innerHeight * (etapa === 1 ? 2.4 : .04);
+  if (etapa === 1 ? resto < quer - 60 : resto > quer + 4) luz.style.height = r.height + quer - resto + 'px';
+  return true;
+};
 if (dedo) {
-  addEventListener('touchstart', () => {
-    const r = luz.getBoundingClientRect(), resto = sobra(r); base = 0; yToque = scrollY;
-    if (!r.height || r.top > 90 || resto < -4) return;
-    base = etapa;
-    const quer = innerHeight * (etapa === 1 ? 2.4 : .04);
-    if (etapa === 1 ? resto < quer : resto > quer) luz.style.height = r.height + quer - resto + 'px';
-  }, { passive: true });
+  addEventListener('touchstart', e => { tocando = true; clearTimeout(quieto); yDedo = e.touches[0].clientY; andou = 0; base = ajusta() ? etapa : 0; }, { passive: true });
+  // a troca responde ao dedo, sem esperar a página andar
+  addEventListener('touchmove', e => { andou = yDedo - e.touches[0].clientY; if (base) agenda(); }, { passive: true });
+  const parou = () => { clearTimeout(quieto); if (!tocando) quieto = setTimeout(ajusta, 140); };
+  for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { tocando = e.touches.length > 0; parou(); }, { passive: true });
+  addEventListener('scroll', parou, { passive: true });   // com a página parada, já deixa o espaço certo para o próximo arrasto
   addEventListener('resize', () => { if (innerWidth !== largo) luz.style.height = ''; });
 }
 const rola = () => {
@@ -243,13 +249,12 @@ const rola = () => {
   const p = lim((52 - r.top) / (r.height - vh + 52));
   let passo = r.top > vh * .62 ? -1 : r.top > vh * .12 ? 0 : p < .36 ? 1 : p < .7 ? 2 : 3;
   if (dedo) {
-    const andou = scrollY - yToque;
     if (passo < 1) { etapa = passo; base = 0; if (r.top > vh) luz.style.height = ''; }
     else if (sobra(r) < -vh * .5) etapa = 2;            // já passou da dobra: na volta, os números vêm primeiro
     else if (etapa < 1) etapa = 1;
     else if (!base && etapa === 1 && sobra(r) < vh * .8) etapa = 2;   // arrasto muito forte: os números ainda aparecem antes do fim
-    else if (base === 1) etapa = andou > 40 ? 2 : 1;
-    else if (base === 2) etapa = andou < -40 ? 1 : 2;
+    else if (base === 1) etapa = andou > 12 ? 2 : andou < -12 ? 1 : etapa;
+    else if (base === 2) etapa = andou < -24 ? 1 : andou > 12 ? 2 : etapa;
     passo = etapa;
     if (passo < 2) { clearTimeout(abre2); abre2 = 0; aberta = false; }
     else if (!abre2) abre2 = setTimeout(() => { aberta = true; rola(); }, 2600);

@@ -474,3 +474,10 @@ body[data-v=anuncios] [data-em]:not([data-em=anuncios]){display:none!important}
 .luz.luz-voa :is(.ligada,.feixe,.chao,h2,.historia,.feitos),.luz.luz-voa .feixe::after,.luz.viva.luz-voa .feitos>div{transition-duration:.12s!important;transition-delay:0s!important}
 @media(max-width:860px){.luz.viva.luz-voa :is(.historia,.feitos){transition-duration:.05s!important}
   .luz.viva.luz-voa.luz-esq:not(.luz-dir) .historia,.luz.viva.luz-voa.luz-dir .feitos{transition-duration:.12s!important;transition-delay:.07s!important}}
+/* troca da história para os números no celular: um sai e o outro já entra, sem tela vazia no meio */
+@media(max-width:860px){
+  .luz.viva :is(.historia,.feitos){transition:opacity .14s!important}
+  .luz.viva.luz-esq:not(.luz-dir) .historia{transition:opacity .45s .13s!important}.luz.viva.luz-dir .feitos{transition:opacity .2s .12s!important}
+  .luz.viva .feitos>div{transition:opacity .1s!important}
+  .luz.viva.luz-dir .feitos>div{transition:opacity .3s calc(.12s + var(--n)*.07s),translate .45s calc(.12s + var(--n)*.07s) cubic-bezier(.2,.8,.3,1)!important}
+}
