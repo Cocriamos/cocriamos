@@ -239,6 +239,29 @@ if (dedo) {
   addEventListener('touchmove', e => { andou = yDedo - e.touches[0].clientY; if (base) agenda(); }, { passive: true });
   const parou = () => { clearTimeout(quieto); if (!tocando) quieto = setTimeout(ajusta, 140); };
   for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { tocando = e.touches.length > 0; andou = yDedo - e.changedTouches[0].clientY; if (base) agenda(); parou(); }, { passive: true });
+  /* enquanto a página ainda desliza, o iPhone não avisa que houve um novo toque. A inércia só perde velocidade;
+     se a página volta a ganhar velocidade, é um arrasto novo, e ele conta como os outros. */
+  let marcas = [], piso = Infinity, espera = 0, sentido = 0, desde = 0;
+  const novoArrasto = v => {
+    base = 0; andou = 0; yPagina = scrollY;
+    if (!ajusta()) return;
+    if (v > 0 && etapa === 1) etapa = 2; else if (v < 0 && etapa === 2) etapa = 1; else return;
+    agenda();
+  };
+  addEventListener('touchstart', () => { marcas = []; }, { passive: true });
+  addEventListener('touchend', () => { marcas = []; piso = Infinity; espera = performance.now() + 120; }, { passive: true });
+  addEventListener('scroll', () => {
+    const t = performance.now(); if (tocando) return;
+    marcas.push([t, scrollY]); while (marcas.length > 2 && t - marcas[1][0] > 45) marcas.shift();
+    const [t0, y0] = marcas[0]; if (t - t0 < 25) return;
+    const v = (scrollY - y0) / (t - t0), a = Math.abs(v), s = Math.sign(v);
+    if (t < espera) { piso = a; sentido = s; return; }
+    if (piso < Infinity && ((s && sentido && s !== sentido && a > .15) || a > piso * 1.45 + .15)) {
+      if (!desde) desde = t;
+      if (t - desde < 28) return;          // precisa se confirmar: um quadro atrasado não conta
+      desde = 0; espera = t + 400; piso = a; sentido = s; novoArrasto(v); return; }
+    desde = 0; piso = Math.min(piso, a); if (s) sentido = s;
+  }, { passive: true });
   addEventListener('scroll', parou, { passive: true });   // com a página parada, já deixa o espaço certo para o próximo arrasto
   addEventListener('resize', () => { if (innerWidth !== largo) luz.style.height = ''; });
 }
