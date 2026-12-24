@@ -481,3 +481,4 @@ body[data-v=anuncios] [data-em]:not([data-em=anuncios]){display:none!important}
   .luz.viva .feitos>div{transition:opacity .1s!important}
   .luz.viva.luz-dir .feitos>div{transition:opacity .3s calc(.12s + var(--n)*.07s),translate .45s calc(.12s + var(--n)*.07s) cubic-bezier(.2,.8,.3,1)!important}
 }
+.luz:not(.viva) .lados{margin-top:18px}

@@ -193,7 +193,10 @@ atualiza();
 /* ---------- cenas: o que muda conforme a página rola ---------- */
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, luz = $('.luz');
 const lim = x => Math.min(1, Math.max(0, x));
-luz.classList.add('viva');
+/* celular deitado (tela muito baixa): não cabe uma etapa por tela, então a dobra vira uma página comum, com tudo aceso.
+   Só é reavaliado quando a largura muda, para o teclado do celular não mexer na página. */
+const viva = () => luz.classList.toggle('viva', innerHeight > (innerWidth > innerHeight ? 520 : 500));
+viva();
 /* a lâmpada é um pêndulo de verdade: a cada troca de lado ela vai, passa um pouco do ponto e volta até parar.
    Roda em todos os celulares, também com "reduzir movimento", e nunca mexe na rolagem. */
 const foco = $('.foco'), PUXA = 11, FREIO = 2.1;   // força que leva ao lugar e atrito que faz parar
@@ -224,21 +227,23 @@ const ritmo = () => {
    na história sobra espaço para os números aparecerem; nos números quase não sobra, e a pessoa já sai. */
 let largo = innerWidth;
 const dedo = matchMedia('(pointer:coarse) and (max-width:860px)').matches, cena = $('.cena');
-let etapa = -1, base = 0, yDedo = 0, yPagina = 0, andou = 0, tocando = false, quieto = 0, aberta = false, abre2 = 0;
+let etapa = -1, base = 0, yDedo = 0, xDedo = 0, varios = false, yPagina = 0, andou = 0, tocando = false, quieto = 0, aberta = false, abre2 = 0;
 const sobra = r => r.bottom - 52 - cena.offsetHeight;   // quanto ainda se rola com a cena parada na tela
 const ajusta = () => {
   const r = luz.getBoundingClientRect(), resto = sobra(r);
-  if (!r.height || etapa < 1 || r.top > innerHeight * .2 || resto < -4) return false;
+  if (!r.height || !luz.classList.contains('viva') || etapa < 1 || r.top > innerHeight * .2 || resto < -4) return false;
   const quer = innerHeight * (etapa === 1 ? 2.4 : .04);
   if (etapa === 1 ? resto < quer - 60 : resto > quer + 4) luz.style.height = r.height + quer - resto + 'px';
   return true;
 };
+// só conta arrasto para cima ou para baixo: toque leve e arrasto de lado não trocam nada
+const mede = d => { const y = yDedo - d.clientY; andou = Math.abs(y) > Math.abs(xDedo - d.clientX) ? y : 0; };
 if (dedo) {
-  addEventListener('touchstart', e => { tocando = true; clearTimeout(quieto); if (pede) rola(); yDedo = e.touches[0].clientY; yPagina = scrollY; andou = 0; base = ajusta() ? etapa : 0; }, { passive: true });
+  addEventListener('touchstart', e => { tocando = true; clearTimeout(quieto); if (pede) rola(); xDedo = e.touches[0].clientX; varios = e.touches.length > 1; yDedo = e.touches[0].clientY; yPagina = scrollY; andou = 0; base = ajusta() ? etapa : 0; }, { passive: true });
   // a troca responde ao dedo, sem esperar a página andar
-  addEventListener('touchmove', e => { andou = yDedo - e.touches[0].clientY; if (base) agenda(); }, { passive: true });
+  addEventListener('touchmove', e => { if (!varios) mede(e.touches[0]); if (base) agenda(); }, { passive: true });
   const parou = () => { clearTimeout(quieto); if (!tocando) quieto = setTimeout(ajusta, 140); };
-  for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { tocando = e.touches.length > 0; andou = yDedo - e.changedTouches[0].clientY; if (base) agenda(); parou(); }, { passive: true });
+  for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { tocando = e.touches.length > 0; if (!varios) mede(e.changedTouches[0]); if (base) agenda(); parou(); }, { passive: true });
   /* enquanto a página ainda desliza, o iPhone não avisa que houve um novo toque. A inércia só perde velocidade;
      se a página volta a ganhar velocidade, é um arrasto novo, e ele conta como os outros. */
   let marcas = [], piso = Infinity, espera = 0, sentido = 0, desde = 0;
@@ -250,6 +255,8 @@ if (dedo) {
   };
   addEventListener('touchstart', () => { marcas = []; }, { passive: true });
   addEventListener('touchend', () => { marcas = []; piso = Infinity; espera = performance.now() + 120; }, { passive: true });
+  // link do menu rolando a página não é arrasto
+  addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) { base = 0; espera = performance.now() + 1500; } }, { passive: true });
   addEventListener('scroll', () => {
     const t = performance.now(); if (tocando) return;
     marcas.push([t, scrollY]); while (marcas.length > 2 && t - marcas[1][0] > 45) marcas.shift();
@@ -269,11 +276,12 @@ const rola = () => {
   const vh = innerHeight; ritmo();
   $$('[data-cena]').forEach(e => { const r = e.getBoundingClientRect(); if (r.height) e.style.setProperty('--p', calmo ? 1 : lim((vh - r.top) / (vh / 2 + r.height / 2)).toFixed(3)); });
   const r = luz.getBoundingClientRect(); if (!r.height) return;
+  if (!luz.classList.contains('viva')) { luz.style.height = ''; luz.classList.remove('luz-esq', 'luz-dir', 'toda'); luz.classList.toggle('acesa', r.top < vh * .7); etapa = -1; mira(0); return; }
   const p = lim((52 - r.top) / (r.height - vh + 52));
   let passo = r.top > vh * .62 ? -1 : r.top > vh * (dedo && etapa > 0 ? .2 : .12) ? 0 : p < .36 ? 1 : p < .7 ? 2 : 3;
   if (dedo) {
     // num peteleco curto o dedo quase não anda, mas a página desliza: vale o que tiver andado
-    const pag = scrollY - yPagina, desce = andou > 7 || pag > 4, sobe = andou < -24 || pag < -16;
+    const pag = scrollY - yPagina, desce = andou > 12 || pag > 4, sobe = andou < -24 || pag < -16;
     if (passo < 1) { etapa = passo; base = 0; if (r.top > vh) luz.style.height = ''; }
     else if (sobra(r) < -vh * .5) etapa = 2;            // já passou da dobra: na volta, os números vêm primeiro
     else if (etapa < 1) etapa = 1;
@@ -293,10 +301,10 @@ const rola = () => {
 /* no celular a cena ocupa uma tela só: o texto diminui o necessário para caber inteiro nela */
 const cabe = () => {
   const hist = $('.historia'), lados = $('.lados'); hist.style.removeProperty('--fh');
-  if (innerWidth > 860 || !lados.clientHeight) return;
+  if (innerWidth > 860 || !lados.clientHeight || !luz.classList.contains('viva')) return;
   for (let f = parseFloat(getComputedStyle(hist.querySelector('p:last-child')).fontSize); hist.scrollHeight > lados.clientHeight - 24 && f > 11.5;) { f -= .25; hist.style.setProperty('--fh', f + 'px'); }
 };
-addEventListener('resize', () => { if (innerWidth !== largo) { largo = innerWidth; cabe(); } });
+addEventListener('resize', () => { if (innerWidth !== largo) { largo = innerWidth; viva(); cabe(); } });
 addEventListener('load', cabe); document.fonts?.ready.then(cabe);
 let pede = 0; const agenda = () => { pede ||= requestAnimationFrame(() => { pede = 0; rola(); }); };
 addEventListener('scroll', agenda, { passive: true }); addEventListener('resize', agenda); addEventListener('load', agenda); rola();
